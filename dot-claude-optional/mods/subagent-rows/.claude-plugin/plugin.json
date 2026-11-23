@@ -1,0 +1,5 @@
+{
+  "name": "subagent-rows",
+  "version": "0.1.0",
+  "description": "Draws each subagent row as title, model and effort, context use and live activity, in the status line palette."
+}

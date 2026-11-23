@@ -1,0 +1,6 @@
+# Statusline theme: light-blue -> pink temperature ramp (256-color cube walk
+# through periwinkle and orchid). Sourced by statusline-command.sh.
+temp_cool='\033[38;5;117m'   # light sky blue
+temp_warm='\033[38;5;141m'   # periwinkle
+temp_hot='\033[38;5;177m'    # orchid
+temp_crit='\033[38;5;205m'   # hot pink

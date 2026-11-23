@@ -1,0 +1,7 @@
+{
+  "type": "http",
+  "url": "https://api.githubcopilot.com/mcp",
+  "headers": {
+    "Authorization": "Bearer REPLACE_WITH_GITHUB_PAT"
+  }
+}

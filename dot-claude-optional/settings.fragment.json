@@ -1,0 +1,43 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash $HOME/.claude/hooks/test-idioms-reminder.sh",
+            "timeout": 5,
+            "statusMessage": "Checking for test-file edit..."
+          },
+          {
+            "type": "command",
+            "command": "bash $HOME/.claude/hooks/agent-context-reminder.sh",
+            "timeout": 5,
+            "statusMessage": "Checking for agent-context edit..."
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash $HOME/.claude/hooks/se-skill-reminder.sh",
+            "timeout": 5,
+            "statusMessage": "Checking for code project..."
+          }
+        ]
+      }
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "bash $HOME/.claude/statusline-command.sh",
+    "refreshInterval": 2
+  },
+  "env": {
+    "CLAUDE_CODE_PLUGIN_DIRS": "<absolute path of ~/.claude>/mods/subagent-rows"
+  }
+}

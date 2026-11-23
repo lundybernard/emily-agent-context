@@ -1,0 +1,6 @@
+{
+  // An output style body starts with prompt text, not a heading.
+  "config": {
+    "MD041": false
+  }
+}

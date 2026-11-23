@@ -1,0 +1,23 @@
+{
+  "attribution": {
+    "commit": "",
+    "pr": "Assisted-by: claude-code:<your bare model id> [<your agent name>]"
+  },
+  "permissions": {
+    "allow": [
+      "Agent(The Engineer)",
+      "Agent(The Investigator)",
+      "Agent(The Mechanic)",
+      "Agent(The Researcher)",
+      "Agent(The Scout)"
+    ],
+    "deny": [
+      "Bash(egrep:*)",
+      "Agent(Explore)",
+      "Agent(Plan)"
+    ]
+  },
+  "skillOverrides": {
+    "universal": "name-only"
+  }
+}

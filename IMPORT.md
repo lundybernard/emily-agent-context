@@ -84,11 +84,11 @@ this guide, from the user, and from the user's own context files.
 
 ## Groups, in import order
 
-Take the base group first, because groups 2 to 9 assume it. Groups 10 and
-11 stand alone: they read only their own files, the theme file, and the
-status-line payload. The skill groups come before the agents, because the
-agents preload skills, and Claude Code skips a missing preload with a
-warning in the debug log only.
+Take the base group first, because groups 2 to 9 assume it. Groups 10 to
+12 stand alone. Groups 10 and 11 read only their own files, the theme file,
+and the status-line payload. Group 12 needs only the todo app. The skill
+groups come before the agents, because the agents preload skills, and
+Claude Code skips a missing preload with a warning in the debug log only.
 
 ### The core in one answer
 
@@ -219,6 +219,7 @@ Core fragment keys, in `dot-claude/settings.fragment.json`:
 | 9 | Reminder hooks | `hooks/agent-context-reminder.sh`, `hooks/test-idioms-reminder.sh`, `hooks/se-skill-reminder.sh`, `hooks` key | Each prints JSON for Claude Code and names the skills that it reminds of. The two edit hooks need `jq`. |
 | 10 | Status line | `statusline-command.sh`, `statusline-critter.py`, `.statusline-theme`, `statusLine` key | Needs `jq`, `git`, `python3`, and, for the Fable figure, the `claude` CLI and `timeout`. |
 | 11 | Subagent rows | `mods/subagent-rows/`, `statusline-subagents.sh`, `env` key | Reads `~/.claude/.statusline-theme` when it exists. |
+| 12 | Todo app | `skills/todo` | Needs `btodo` and a checkout of the todo app ("Pieces that the user supplies"). Take it only when she uses the app. |
 
 Optional pieces, one line each:
 
@@ -253,6 +254,9 @@ Optional pieces, one line each:
 - `statusline-subagents.sh`: the bash form of the same rows, and the
   reference script of the mod's parity test (`tests/oracle/parity.sh`),
   which finds it two folders above the mod.
+- `todo`: the operating rules for `btodo`, and a record convention for
+  orders. The app's own manual holds the commands, and the skill points at
+  it by a placeholder path.
 
 Each hook is its own choice. Optional fragment keys, in
 `dot-claude-optional/settings.fragment.json`: `hooks` holds one entry per
@@ -343,6 +347,18 @@ never the export.
   the marker name of her main-thread agent, and the place where her token
   lives ("Agent-account premise"). Import it once: an update never
   overwrites her filled copy.
+- **Todo app** (group 12). The `todo` skill names the app's manual as
+  `<battodo checkout>/SKILL.md`. Replace both `<battodo checkout>` sites
+  with the absolute path of her checkout of the app. Then, on her word,
+  add this section to her `~/.claude/CLAUDE.md`, so that every todo
+  operation loads the skill, also one that the skill description does not
+  catch:
+
+  ```markdown
+  ## Todo list workflow
+
+  Every todo operation: invoke `/todo`.
+  ```
 
 ## Pieces that the user supplies
 
@@ -360,6 +376,10 @@ never the export.
   `REPLACE_WITH_GITHUB_PAT`, then run
   `claude mcp add-json github "$(cat <token file>)" -s user` and check it
   with `claude mcp list`. The token stays in that file only.
+- **The todo app**, for group 12: `battodo`, at
+  <https://github.com/lundybernard/battodo>. Its `README.md` gives the
+  install of the `btodo` command. Its `SKILL.md` is the manual that the
+  `todo` skill reads. Install it only on her order.
 - **Her memory.** Three agents set `memory: user`, and each starts with an
   empty memory directory.
 - **Project paths.** A path such as `docs/decisions/README.md` in the ADR

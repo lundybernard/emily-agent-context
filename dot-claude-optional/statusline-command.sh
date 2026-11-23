@@ -458,7 +458,8 @@ if [ -n "$fable_pct" ] && [ -n "$rate_7d" ]; then
         i=$(( i + 1 ))
     done
 else
-    # No usage data yet (first render before the fetch finishes) — "?" placeholder
+    # No figure — the first render before the fetch finishes, or an account that
+    # never gets one (no Fable weekly row, or no seven_day) — "?" placeholder
     usable=$(( gauge_width - 3 ))
     [ "$usable" -lt 1 ] && usable=1
     left_cap=$(( usable / 2 ))

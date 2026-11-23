@@ -219,7 +219,7 @@ Core fragment keys, in `dot-claude/settings.fragment.json`:
 | 9 | Reminder hooks | `hooks/agent-context-reminder.sh`, `hooks/test-idioms-reminder.sh`, `hooks/se-skill-reminder.sh`, `hooks` key | Each prints JSON for Claude Code and names the skills that it reminds of. The two edit hooks need `jq`. |
 | 10 | Status line | `statusline-command.sh`, `statusline-critter.py`, `.statusline-theme`, `statusLine` key | Needs `jq`, `git`, `python3`, and, for the Fable figure, the `claude` CLI and `timeout`. |
 | 11 | Subagent rows | `mods/subagent-rows/`, `statusline-subagents.sh`, `env` key | Reads `~/.claude/.statusline-theme` when it exists. |
-| 12 | Todo app | `skills/todo` | Needs `btodo` and a checkout of the todo app ("Pieces that the user supplies"). Take it only when she uses the app. |
+| 12 | Todo app | `skills/todo`, `permissions.allow` key | Needs `btodo` and a checkout of the todo app ("Pieces that the user supplies"). Take it only when she uses the app. |
 
 Optional pieces, one line each:
 
@@ -255,13 +255,15 @@ Optional pieces, one line each:
   reference script of the mod's parity test (`tests/oracle/parity.sh`),
   which finds it two folders above the mod.
 - `todo`: the operating rules for `btodo`, and a record convention for
-  orders. The app's own manual holds the commands, and the skill points at
-  it by a placeholder path.
+  orders and refills. The app's own manual holds the commands, and the
+  skill points at it by a placeholder path.
 
 Each hook is its own choice. Optional fragment keys, in
 `dot-claude-optional/settings.fragment.json`: `hooks` holds one entry per
-hook script, `statusLine` the entry of group 10, and
-`env.CLAUDE_CODE_PLUGIN_DIRS` the mod folder of group 11. Merge only the
+hook script, `statusLine` the entry of group 10,
+`env.CLAUDE_CODE_PLUGIN_DIRS` the mod folder of group 11, and
+`permissions.allow` the `btodo` and `btd` commands of group 12, so that the
+agent runs the app without a prompt. Merge only the
 entries of the pieces that she installs, because a hook entry that names a
 missing script fails on every matching event. Replace the placeholder in
 `CLAUDE_CODE_PLUGIN_DIRS` with the absolute path of her `~/.claude`.

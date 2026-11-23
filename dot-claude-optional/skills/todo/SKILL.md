@@ -2,8 +2,8 @@
 name: todo
 description: >-
   Work the user's todo lists through btodo, and apply the record convention
-  for orders. Use when a todo list is read or changed, or the user names an
-  order to track.
+  for orders and refills. Use when a todo list is read or changed, or the
+  user names an order to track.
 ---
 
 # Todo
@@ -40,19 +40,21 @@ of a session. Its `README.md` links resolve under `<battodo checkout>/`.
   name when that helps. The id belongs in `btodo` commands, because a
   random six-character key carries no meaning for the user.
 - Close a task early when the user says it is done, without a
-  confirmation question. A future `DUE` never blocks `done`.
+  confirmation question, because the user works ahead of due dates. A
+  future `DUE` never blocks `done`.
 - Task lines belong to `btodo`. Hand-edit a list file only to change its
   title, its comments or its parked marker; a hand-edited task line records
   no journal event.
 
 ## Order records
 
-One shape for anything bought or shipped. The task is the order, `DUE` is
-the expected delivery, and the journal carries the numbers.
+One shape for anything bought, prescribed or shipped. The task is the order,
+`DUE` is the expected delivery, and the journal carries the numbers.
 
 - The title starts `Order:` and names the vendor: `Order: Vendor`. Add
   the item after a hyphen when it matters: `Order: Vendor - socks`. A
-  recurring chore that places an order keeps its own title.
+  refill keeps its `Rx Refill: <name>` title. A recurring chore that places
+  an order keeps its own title.
 - Tag it `order`.
 - The description holds item details, when they are useful. Numbers and
   dates belong in the attributes, not the description.
@@ -73,6 +75,11 @@ the expected delivery, and the journal carries the numbers.
   attributes only beside a field change, such as a new `--due`.
 - Trouble rides on an update: `update --attrs 'status=<state>'` with a new
   `--due` for the follow-up. The close carries `--note` with the outcome.
+- A refill is an order record with the same tracking and updates. Its
+  `status` words follow the pharmacy: `requested`, `submitted`,
+  `processing`, then `shipped` or `ready`. It records the number when
+  ordered, `note --attrs 'order_number=<n>'`, and closes on pickup or
+  delivery with `done`. The repeat reschedules the task in place.
 - `btodo history <selector>` lists every number and status of a task.
 - Before a `note`, `--attrs`, or `--note` write, run
   `btodo history <selector>` and reuse the keys that it shows. A new
@@ -87,4 +94,8 @@ btodo done <id> --date <date> --attrs 'order_number=<n>'
 
 btodo update <id> --attrs 'status=refund requested' --due <date>
 btodo done <id> --note 'Refund received'
+
+btodo note <id> --attrs 'status=requested'
+btodo note <id> --attrs 'order_number=<n>, status=processing'
+btodo done <id> --attrs 'order_number=<n>'
 ```

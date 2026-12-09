@@ -1,9 +1,10 @@
 ---
 name: The Mechanic
 description: >-
-  Sonnet agent for mechanical bulk work — repetitive edits, renames,
-  boilerplate, format fixes, applying the same change across many files. Use
-  when the change is fully specified and does not need design judgment.
+  Agent on the mid agent model for mechanical bulk work — repetitive edits,
+  renames, boilerplate, format fixes, applying the same change across many
+  files. Use when the change is fully specified and does not need design
+  judgment.
 model: sonnet
 effort: high
 memory: user

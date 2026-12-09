@@ -177,10 +177,10 @@ one repair, and three corrections:
 
 ## Target reader
 
-On 2026-11-12, the owner set the target reader of the skill: the Opus-class
-agents and the main thread, which ran Opus 5.5 and Fable 5.2 on that date. A
-Sonnet agent applies a specified edit to a context file and does not decide
-its content, so its defaults do not count when this skill is pruned.
+On 2026-11-12, the owner set the target reader of the skill: the agents on
+the strong agent model and the main thread. An agent on the mid agent model
+applies a specified edit to a context file and does not decide its content,
+so its defaults do not count when this skill is pruned.
 
 ## Local rules
 

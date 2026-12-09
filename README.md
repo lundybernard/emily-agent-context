@@ -8,3 +8,5 @@ new commit.
 
 To import, start Claude Code in a clone of this repository and tell your
 agent: "Read `IMPORT.md` and walk me through the import."
+
+`CHANGELOG.md` lists what each snapshot changes, newest first.

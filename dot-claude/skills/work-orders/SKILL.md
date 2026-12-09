@@ -16,10 +16,11 @@ weakens the transfer. "Agent definitions" in `FILE-TYPES.md` of
 Two standing rules govern what rides:
 
 - **A rider carries a rule that the receiving agent does not load.** For a
-  rule that lives in a skill, an order to an Opus or Fable agent commands
-  the load and names the section, and it does not copy the rule. An order
-  to a smaller model (Sonnet or Haiku) carries the rule itself, pasted word
-  for word from its home.
+  rule that lives in a skill, an order to an agent on the strong agent model
+  or the main-thread model commands the load and names the section, and it
+  does not copy the rule. An order to a smaller model (the mid agent model
+  or the small fast model) carries the rule itself, pasted word for word
+  from its home.
 - **Mechanics stay in their skills.** A rider or a pasted rule carries the
   rule alone, and the skill carries the format, idioms, and worked detail.
   Order the agent to load `/commit-message`, `/pr-crafting`, `/adr-write`,
@@ -29,9 +30,9 @@ Two standing rules govern what rides:
 Riders name checkable standards, not adjectives: "the ASD-STE100
 register" is gradeable, and "be concise" is not.
 
-CLAUDE.md "Model budget delegation" decides who to delegate to, and this
-skill decides what the order says. Name the agent type, and let its
-definition in `~/.claude/agents/` carry its own process.
+CLAUDE.md "Model budget delegation" decides who to delegate to and how to
+review a run, and this skill decides what the order says. Name the agent
+type, and let its definition in `~/.claude/agents/` carry its own process.
 
 **Describe the assignment in the dispatch.** Every Agent dispatch sets
 `description` to the assignment alone, with no agent-name prefix, because
@@ -52,7 +53,10 @@ the agent panel prints the agent type on each status row.
    reviewer given no list invents one and reports whatever it happens
    to notice.
 5. **Recon.** Name the starting pointers (files, branches, commands)
-   and let the agent gather the rest.
+   and let the agent gather the rest. Confirm that each file the order
+   tells the agent to read exists and that the task needs it: a missing
+   file sends the agent searching, and a file that the task does not need
+   fills its context.
    Before an order cites a line or names a defect in a repo that has a
    remote, run `git fetch` and confirm the text on `origin/<default>`. For
    any other file, read the current text. A stale clone, or a summary from
@@ -71,11 +75,11 @@ the agent panel prints the agent type on each status row.
    illustration from conversation; the Examples section of
    `/writing-for-agents` owns the placeholder rule and its reason.
 
-Done when every rider whose condition holds stands in the order word
-for word, every skill rule that the task demands has its load command and
-its section name, an order to a smaller model also holds the text of each
-such rule, every review or audit order names its lenses, the order names
-its verification command, and every cited line and exemplar is checked.
+Done when every rider whose condition holds stands in the order word for word,
+every skill rule that the task demands has its load command and its section
+name, an order to a smaller model also holds the text of each such rule, every
+review or audit order names its lenses, the order names its verification
+command, and every cited line, file to read, and exemplar is checked.
 
 ## Universal riders
 
@@ -86,10 +90,12 @@ smaller model.
 > survey; tailoring to our setup is a short secondary section, never the
 > report's frame.
 
-**Repo context files** and **Bounded search**: an order to a smaller model
-only. Paste the bullet of `universal` ("Environment") that holds the rule:
-the context-file bullet when the work happens inside a repo, and the search
-bullet when the task sweeps a large tree.
+**Repo context files**, **Bounded search**, and **Web conduct**: an order
+to a smaller model only. Paste the text of `universal` that holds the
+rule. From "Environment", paste the context-file bullet when the work
+happens inside a repo, and the search bullet when the task sweeps a large
+tree. Paste the whole "Web conduct" section, with its lead line, when the
+task reads from the web.
 
 **Durable-artifact scope**: every order that writes durable text. Durable
 text is code comments, docstrings, docs, ADRs, fixtures, commits, and PR
@@ -106,10 +112,58 @@ prose.
 **Gate verification**: every order that names a test or lint command.
 
 > Run each gate unpiped, or redirected to a file, and capture `EXIT=$?` on the
-> line after the command. Report the exit code with each gate, and quote
-> summary lines from the saved file, never from a filtered pipeline. Read
-> each exit code before the next step, and commit in a later call than
-> the gates.
+> line after the command, in the same shell call. Report the exit code with
+> each gate, and quote summary lines from the saved file, never from a
+> filtered pipeline. Read each exit code before the next step, and commit in
+> a later call than the gates.
+
+**Order feedback**: every order, as its last paragraph, an order that a
+subagent writes included, such as The Engineer's order to The Reviewer.
+The agent that wrote the order reads the feedback and improves its next
+order of that kind.
+
+> End your report with a short section "Order feedback": what cost time,
+> what this order did not supply, and what you read or did that the task
+> did not need. Write "none" for an item with nothing to report.
+
+## Engineer orders
+
+Every order to The Engineer states its difficulty, its planned commit
+count, its cut, and its tool-call cap. The cut is the token target that
+the order gives the agent. Rate the difficulty from the order text:
+
+- **LOW**: the order fixes the change or the procedure in full.
+- **MEDIUM**: the order gives the design, and the agent writes new code
+  inside it.
+- **HIGH**: the order leaves a design open, states unknowns, or spans a
+  new subsystem, three or more modules, or several features.
+
+| Difficulty | Cut | Ceiling |
+| --- | --- | --- |
+| LOW | 150k–225k | — |
+| MEDIUM | 250k–300k | 450k |
+| HIGH | 250k–350k | 450k |
+
+- **LOW**: batch 3–4 LOW tasks of one repo into one order. Do not pad one
+  task.
+- **MEDIUM**: one feature per order. Join a small fix round to the next
+  piece of the same branch. Split above about 15 planned commits.
+- **HIGH**: a design read first, then one build order per milestone of at
+  most about 15 commits.
+
+Set the cap from the cut: cap ≈ (cut − 57k) / g, where g is the context
+growth per tool call of the order kind:
+
+| Order kind | g |
+| --- | --- |
+| Fix LOW | 2.6k |
+| Build LOW | 3.5k |
+| Fix MEDIUM | 3.7k |
+| Build MEDIUM, HIGH | 4.2k |
+
+The budget sets g, so these constants hold for orders sized by this rule. The
+sizes spread the fixed start-up cost of each order over enough commits,
+and they hold until a trial revises them.
 
 ## Code orders
 
@@ -182,7 +236,18 @@ The order carries three things:
 3. **Independence.** An agent other than the one that wrote the work
    reviews it.
 
-`The Reviewer` is the agent for a code, test, or commit review.
+`The Reviewer` reviews a diff or a branch: code, tests, or commits. The
+first line of the order names its level. The level decides the model, and
+the model decides the shape of the order (the first standing rule above):
+
+- **In-cycle review**: The Engineer orders it at the pin, the mid agent
+  model. It leaves out "Final review lenses".
+- **Final review** and **outside PR review** (a PR that someone else
+  wrote): the main thread orders each with `model` set to the strong agent
+  model.
+
+`CLAUDE.md` ("Model budget delegation") and the definition of The Engineer
+say when each level runs.
 
 ### Test review lenses
 
@@ -223,12 +288,14 @@ The order carries three things:
 - public surface wider than its consumers read, or the plain noun on an
   intermediate instead of on the finished value
 
-### Commit and PR review lenses
+### Final review lenses
 
+- requirements met: the change meets each requirement and settled
+  decision that the order states
 - Conventional Commits header: scope slot empty except `(RED)` on a
   red commit, summary in lowercase, subject naming the concrete thing
   changed
-- body earns its place, and adds only what the diff does not already say
+- commit body earns its place, and adds only what the diff does not already say
 - `Assisted-by` trailer present, its model id bare of any context-window
   suffix
 - durable-artifact scope

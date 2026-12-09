@@ -109,7 +109,7 @@ echo "$input" | jq -r '
         title="${agent}${assignment:+: $assignment}"
     fi
 
-    tok_color=$(temp_color "$tok" 50000 100000 150000)  # main line's cost proxy
+    tok_color=$(temp_color "$tok" 100000 200000 300000)  # main line's cost proxy
     pct_color=$(temp_color "$pct" 49 69 84)             # window fill
 
     # Plain prefix mirror (no ANSI) drives the columns budget for the label.

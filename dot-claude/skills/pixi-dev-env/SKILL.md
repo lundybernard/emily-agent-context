@@ -141,7 +141,10 @@ Set the `.envrc` env to `default`.
 
 Build pixi into `pyproject.toml` so that the whole team can use it, but keep
 UV and nox working, so that pixi is never required. Keep the tool deps in the
-groups, and do not re-list them in `[tool.pixi.feature.*.dependencies]`. Pixi
+groups, and do not re-list them in `[tool.pixi.feature.*.dependencies]`.
+A tool that the owner orders from conda-forge is the exception: it goes in
+the conda table, and the report names it as a departure from the template,
+so that the owner sees each tool outside the groups. Pixi
 maps each PEP 735 `[dependency-groups]` group to a feature of the same name, so
 the groups are the single source of truth that pixi shares with uv and nox.
 Link the environments to those groups, and attach each task to its feature, so
@@ -178,6 +181,9 @@ lint = "ruff check <pkg> tests"
 [tool.pixi.feature.typecheck.tasks]
 typecheck = "mypy <pkg> tests"
 ```
+
+The lint task names each Python script without a `.py` suffix by its
+path, because `ruff check` skips such a file when it searches a folder.
 
 The `exclude-newer` cooldown rejects a package uploaded inside the window:
 wait for the cutoff that the solve error prints, and keep the cooldown as

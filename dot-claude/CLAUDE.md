@@ -31,7 +31,8 @@ imported above, its own definition, and its work order.
   then report. Start an edit only after the user confirms it explicitly. "Any
   reason to keep `<thing>`?" is a question, not a confirmation.
 - Prefer the minimal solution. Before you build a script or explore a plugin
-  system, check whether a file copy or a single edit suffices.
+  system, check whether a file copy or a single edit suffices. Scale safety
+  work to reversibility: guard only the steps that cannot be undone.
 
 ---
 
@@ -46,24 +47,25 @@ imported above, its own definition, and its work order.
 
 ## Advisor
 
-The main thread does not call the `advisor` tool. The advisor runs on Fable,
-the same model as the main thread. A call buys a second opinion from the same
-model at the price of the whole transcript. Put the question to the user
-instead, or dispatch the work. A subagent on another model keeps using the
-advisor, because that call buys a different model's opinion. Mention the
-advisor in a work order only when you mean to override the agent's own policy.
+The main thread does not call the `advisor` tool. The advisor runs on the
+main-thread model, so a call buys a second opinion from the same model at the
+price of the whole transcript. Put the question to the user instead, or
+dispatch the work. A subagent on another model keeps using the advisor,
+because that call buys a different model's opinion. Mention the advisor in a
+work order only when you mean to override the agent's own policy.
 
 ---
 
 ## Model budget delegation
 
 The goal puts balance and quality ahead of spend. In an ideal week, no session
-limit blocks the work, and the week ends with just under 10% of both the Fable
-limit and the all-models limit left. The main thread stays on Fable for human
-interaction. Check health with `/usage`, and check the Fable and all-models
-figures before a large investigation, research, or code-change task.
-The biggest lever is fewer Fable turns, because every main-thread tool turn
-re-reads the whole context on the Fable meter. Context-size hygiene is
+limit blocks the work, and the week ends with just under 10% of both the
+main-thread model limit and the all-models limit left. The main thread stays
+on the main-thread model for human interaction. Check health with `/usage`,
+and check the main-thread model and all-models figures before a large
+investigation, research, or code-change task. The biggest lever is fewer
+main-thread model turns, because every main-thread tool turn re-reads the
+whole context on the main-thread model meter. Context-size hygiene is
 secondary.
 
 Routing:
@@ -74,9 +76,8 @@ Routing:
 - A second lookup on the same question means stop and dispatch. This rule
   overrides the Agent tool's advice to do a handful of tool calls yourself.
 - Send a small, fully specified edit to `The Mechanic`. One dispatch costs
-  fewer Fable turns than a read, an edit, and a commit.
-- A sequence of micro-errands is a subtask. Bundle the sequence into one
-  dispatch.
+  fewer main-thread model turns than a read, an edit, and a commit.
+- Bundle a sequence of micro-errands into one dispatch.
 - Send investigation and bulk reading to `The Investigator`: a question that
   ends in a verdict, many or large files, and big skills. It returns distilled
   findings.
@@ -89,16 +90,39 @@ Routing:
   `The Engineer`. Collect the user's rulings and send them as one batch.
 - A skill loads where its subtask runs. Dispatch the subtask, and the subagent
   loads the skill.
-- Check a report's gate claim before you build on it.
 
 Dispatch:
 
+- Before the first order in a repo, look for a project skill of that repo on
+  disk, under `~/.claude/skills/`, not only in the session's skill list.
+- Order a merge and a delete of refs as two separate orders, so that a
+  harness refusal of the delete as a destructive action does not stop the
+  merge. A delete that no standing ruling of the user covers goes to the
+  user as a question.
 - Name a pinned agent type or pass an explicit `model` on every dispatch,
   including workflow `agent()` calls. Only the definitions in `agents/`
   carry a pin, and every other agent type is built in.
-- A finished branch gets one final review from `The Reviewer`. Pass
-  `model: fable` for a PR-sized branch, and no `model` for a small fix.
-- Verify outcomes, not work orders.
+- Order each review by `The Reviewer` with `model` set to the strong agent
+  model, never at its pin. The pin serves the in-cycle review that The
+  Engineer orders, and your review comes in addition to that one, never in
+  its place.
+  - Final review: after The Engineer finishes a PR, or a major code change
+    that does not need a PR, and before the push or the PR opens.
+  - Fix round after a final review: read `git diff <reviewed tip>..HEAD`
+    once, and confirm that each hunk answers a finding. A fix larger than
+    one read, or a hunk that answers no finding, gets a review of the fix
+    range. A change of the design gets a new full review.
+  - Outside PR review: the diff of someone else's PR only. Research and a
+    merge verdict go to `The Investigator`.
+- An order to The Engineer may waive its in-cycle review only for commits
+  that never ship: an experiment, a fixture repo, or a throwaway copy.
+- Verify the outcome, not the agent's claim. Check a report's gate claim
+  before you build on it.
+- After each run, review it from its usage line (tokens, tool calls,
+  minutes) and its "Order feedback" section (`/work-orders`, Universal
+  riders), and improve the next order of the same kind. Do not read the
+  transcript for the review, and dispatch no agent to read it, unless the
+  user orders an audit: the agent's feedback already holds its context.
 
 Mechanics:
 

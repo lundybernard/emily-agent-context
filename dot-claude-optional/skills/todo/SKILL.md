@@ -11,9 +11,13 @@ description: >-
 The user's todo lists live in one directory, the `source_dir` of the btodo
 config, one markdown list per file. `btodo` owns them; `btd` is the same
 command. This skill holds the operating rules and the record conventions.
-The commands, selectors, options, refusals and JSON schema are in the app's
-own manual, `<battodo checkout>/SKILL.md`. Read it before the first command
-of a session. Its `README.md` links resolve under `<battodo checkout>/`.
+The commands, selectors, options, refusals and JSON schema are in the manual
+that `btodo skill` prints from the installed tool. Run it and read the output
+before the first command of a session. When `btodo skill` exits 2 with
+`invalid choice: 'skill'`, the installed `btodo` predates the command. Report
+to the user that the install is stale, and stop. Do not read a manual from a
+checkout instead: only the installed tool's copy matches the version that
+runs.
 
 ## Operating rules
 

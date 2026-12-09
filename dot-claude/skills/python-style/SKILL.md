@@ -38,6 +38,9 @@ project style.
   `from tests.<suite>.<module> import <name>`.
 - `tests/property/__init__.py` registers the Hypothesis profiles, so every
   runner loads them before any test module.
+- A coverage floor sets `precision = 2` beside `fail_under`, because
+  coverage compares the total rounded to the report precision: at the
+  default precision of 0, a floor of N passes a total down to N − 0.5.
 
 ## Code style
 

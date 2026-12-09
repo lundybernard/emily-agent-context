@@ -13,6 +13,7 @@ const PALETTE: Palette = {
   tempWarm: '<warm>',
   tempHot: '<hot>',
   tempCrit: '<crit>',
+  tempFire: '<fire>',
   titleColor: '<title>',
   statusOkColor: '<ok>',
 }
@@ -193,22 +194,54 @@ test('formatRow: the cut counts code points, not UTF-16 units', () => {
 test('formatRow: context use is graded cool, warm, hot and crit', () => {
   // Each usage sits on a band edge or one past it, for tokens and for %.
   const usages = [
-    { tokenCount: 50000, contextWindowSize: 102041 },
-    { tokenCount: 50001, contextWindowSize: 100000 },
-    { tokenCount: 100000, contextWindowSize: 144928 },
-    { tokenCount: 100001, contextWindowSize: 142857 },
-    { tokenCount: 150000, contextWindowSize: 178571 },
-    { tokenCount: 150001, contextWindowSize: 176470 },
+    { tokenCount: 100000, contextWindowSize: 204082 },
+    { tokenCount: 100001, contextWindowSize: 200000 },
+    { tokenCount: 200000, contextWindowSize: 289856 },
+    { tokenCount: 200001, contextWindowSize: 285714 },
+    { tokenCount: 300000, contextWindowSize: 357142 },
+    { tokenCount: 300001, contextWindowSize: 352940 },
   ]
 
   const rows = usages.map(usage => formatRow({ ...AGENT, ...usage }, PALETTE))
 
   expect(rows).toEqual([
-    expect.stringContaining('<cool>49%</> <cool>50k</>'),
-    expect.stringContaining('<warm>50%</> <warm>50k</>'),
-    expect.stringContaining('<warm>69%</> <warm>100k</>'),
-    expect.stringContaining('<hot>70%</> <hot>100k</>'),
-    expect.stringContaining('<hot>84%</> <hot>150k</>'),
-    expect.stringContaining('<crit>85%</> <crit>150k</>'),
+    expect.stringContaining('<cool>49%</> <cool>100k</>'),
+    expect.stringContaining('<warm>50%</> <warm>100k</>'),
+    expect.stringContaining('<warm>69%</> <warm>200k</>'),
+    expect.stringContaining('<hot>70%</> <hot>200k</>'),
+    expect.stringContaining('<hot>84%</> <hot>300k</>'),
+    expect.stringContaining('<crit>85%</> <crit>300k</>'),
+  ])
+})
+
+test('formatRow: from 385k tokens the count shows the fire alarm', () => {
+  // A 1M window keeps the fill cool, so only the token count changes.
+  const tokenCounts = [384999, 385000]
+
+  const rows = tokenCounts.map(tokenCount =>
+    formatRow({ ...AGENT, tokenCount, contextWindowSize: 1e6 }, PALETTE),
+  )
+
+  expect(rows).toEqual([
+    expect.stringContaining('<cool>38%</> <crit>385k</><w> | </>'),
+    expect.stringContaining('<cool>39%</> 🔥<fire>385k</>🔥<w> | </>'),
+  ])
+})
+
+test('formatRow: the activity room counts the fire marks', () => {
+  // With the alarm the row ahead of the label takes 54 code points, so the
+  // 19-point label fits at 75 columns and is cut at 74.
+  const agents = [{ columns: 75 }, { columns: 74 }]
+
+  const rows = agents.map(agent =>
+    formatRow(
+      { ...AGENT, ...agent, tokenCount: 385000, contextWindowSize: 1e6 },
+      PALETTE,
+    ),
+  )
+
+  expect(rows).toEqual([
+    expect.stringMatching(/🔥<w> \| <\/><w>Reading the typings<\/>$/),
+    expect.stringMatching(/🔥<w> \| <\/><w>Reading the typin…<\/>$/),
   ])
 })

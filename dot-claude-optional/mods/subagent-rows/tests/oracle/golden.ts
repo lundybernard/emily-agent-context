@@ -39,10 +39,10 @@ export const GOLDEN: readonly Golden[] = [
       "startTime": 1763460000000,
       "cwd": "/work",
       "contextWindowSize": 200000,
-      "tokenCount": 60000
+      "tokenCount": 120000
     },
     "columns": 120,
-    "content": "\u001b[1;32m✓ \u001b[00m\u001b[1;36mCode Builder: Build rows mod\u001b[00m\u001b[0;37m | \u001b[00m\u001b[0;37m[sonnet\u001b[00m\u001b[1;33m·medium\u001b[00m\u001b[0;37m]\u001b[00m\u001b[0;37m | \u001b[00m\u001b[1;32m30%\u001b[00m \u001b[1;33m60k\u001b[00m\u001b[0;37m | \u001b[00m\u001b[0;37mWrote the row module\u001b[00m"
+    "content": "\u001b[1;32m✓ \u001b[00m\u001b[1;36mCode Builder: Build rows mod\u001b[00m\u001b[0;37m | \u001b[00m\u001b[0;37m[sonnet\u001b[00m\u001b[1;33m·medium\u001b[00m\u001b[0;37m]\u001b[00m\u001b[0;37m | \u001b[00m\u001b[1;33m60%\u001b[00m \u001b[1;33m120k\u001b[00m\u001b[0;37m | \u001b[00m\u001b[0;37mWrote the row module\u001b[00m"
   },
   {
     "name": "failed status",
@@ -516,11 +516,11 @@ export const GOLDEN: readonly Golden[] = [
       "effort": "high",
       "startTime": 1763460000000,
       "cwd": "/work",
-      "contextWindowSize": 102041,
-      "tokenCount": 50000
+      "contextWindowSize": 204082,
+      "tokenCount": 100000
     },
     "columns": 120,
-    "content": "\u001b[1;36mCode Builder: Build rows mod\u001b[00m\u001b[0;37m | \u001b[00m\u001b[0;37m[opus\u001b[00m\u001b[1;33m·high\u001b[00m\u001b[0;37m]\u001b[00m\u001b[0;37m | \u001b[00m\u001b[1;32m49%\u001b[00m \u001b[1;32m50k\u001b[00m\u001b[0;37m | \u001b[00m\u001b[0;37mReading the typings\u001b[00m"
+    "content": "\u001b[1;36mCode Builder: Build rows mod\u001b[00m\u001b[0;37m | \u001b[00m\u001b[0;37m[opus\u001b[00m\u001b[1;33m·high\u001b[00m\u001b[0;37m]\u001b[00m\u001b[0;37m | \u001b[00m\u001b[1;32m49%\u001b[00m \u001b[1;32m100k\u001b[00m\u001b[0;37m | \u001b[00m\u001b[0;37mReading the typings\u001b[00m"
   },
   {
     "name": "warm band edge",
@@ -537,11 +537,11 @@ export const GOLDEN: readonly Golden[] = [
       "effort": "high",
       "startTime": 1763460000000,
       "cwd": "/work",
-      "contextWindowSize": 144928,
-      "tokenCount": 100000
+      "contextWindowSize": 289856,
+      "tokenCount": 200000
     },
     "columns": 120,
-    "content": "\u001b[1;36mCode Builder: Build rows mod\u001b[00m\u001b[0;37m | \u001b[00m\u001b[0;37m[opus\u001b[00m\u001b[1;33m·high\u001b[00m\u001b[0;37m]\u001b[00m\u001b[0;37m | \u001b[00m\u001b[1;33m69%\u001b[00m \u001b[1;33m100k\u001b[00m\u001b[0;37m | \u001b[00m\u001b[0;37mReading the typings\u001b[00m"
+    "content": "\u001b[1;36mCode Builder: Build rows mod\u001b[00m\u001b[0;37m | \u001b[00m\u001b[0;37m[opus\u001b[00m\u001b[1;33m·high\u001b[00m\u001b[0;37m]\u001b[00m\u001b[0;37m | \u001b[00m\u001b[1;33m69%\u001b[00m \u001b[1;33m200k\u001b[00m\u001b[0;37m | \u001b[00m\u001b[0;37mReading the typings\u001b[00m"
   },
   {
     "name": "hot band edge",
@@ -558,11 +558,11 @@ export const GOLDEN: readonly Golden[] = [
       "effort": "high",
       "startTime": 1763460000000,
       "cwd": "/work",
-      "contextWindowSize": 178571,
-      "tokenCount": 150000
+      "contextWindowSize": 357142,
+      "tokenCount": 300000
     },
     "columns": 120,
-    "content": "\u001b[1;36mCode Builder: Build rows mod\u001b[00m\u001b[0;37m | \u001b[00m\u001b[0;37m[opus\u001b[00m\u001b[1;33m·high\u001b[00m\u001b[0;37m]\u001b[00m\u001b[0;37m | \u001b[00m\u001b[38;5;208m84%\u001b[00m \u001b[38;5;208m150k\u001b[00m\u001b[0;37m | \u001b[00m\u001b[0;37mReading the typings\u001b[00m"
+    "content": "\u001b[1;36mCode Builder: Build rows mod\u001b[00m\u001b[0;37m | \u001b[00m\u001b[0;37m[opus\u001b[00m\u001b[1;33m·high\u001b[00m\u001b[0;37m]\u001b[00m\u001b[0;37m | \u001b[00m\u001b[38;5;208m84%\u001b[00m \u001b[38;5;208m300k\u001b[00m\u001b[0;37m | \u001b[00m\u001b[0;37mReading the typings\u001b[00m"
   },
   {
     "name": "crit band",
@@ -579,11 +579,11 @@ export const GOLDEN: readonly Golden[] = [
       "effort": "high",
       "startTime": 1763460000000,
       "cwd": "/work",
-      "contextWindowSize": 176470,
-      "tokenCount": 150001
+      "contextWindowSize": 352940,
+      "tokenCount": 300001
     },
     "columns": 120,
-    "content": "\u001b[1;36mCode Builder: Build rows mod\u001b[00m\u001b[0;37m | \u001b[00m\u001b[0;37m[opus\u001b[00m\u001b[1;33m·high\u001b[00m\u001b[0;37m]\u001b[00m\u001b[0;37m | \u001b[00m\u001b[1;31m85%\u001b[00m \u001b[1;31m150k\u001b[00m\u001b[0;37m | \u001b[00m\u001b[0;37mReading the typings\u001b[00m"
+    "content": "\u001b[1;36mCode Builder: Build rows mod\u001b[00m\u001b[0;37m | \u001b[00m\u001b[0;37m[opus\u001b[00m\u001b[1;33m·high\u001b[00m\u001b[0;37m]\u001b[00m\u001b[0;37m | \u001b[00m\u001b[1;31m85%\u001b[00m \u001b[1;31m300k\u001b[00m\u001b[0;37m | \u001b[00m\u001b[0;37mReading the typings\u001b[00m"
   },
   {
     "name": "whole thousands",
@@ -642,11 +642,11 @@ export const GOLDEN: readonly Golden[] = [
       "effort": "high",
       "startTime": 1763460000000,
       "cwd": "/work",
-      "contextWindowSize": 144928,
-      "tokenCount": 100000
+      "contextWindowSize": 289856,
+      "tokenCount": 200000
     },
     "columns": 120,
-    "content": "\u001b[38;5;81mCode Builder: Build rows mod\u001b[0m\u001b[2;37m | \u001b[0m\u001b[2;37m[opus\u001b[0m\u001b[38;5;222m·high\u001b[0m\u001b[2;37m]\u001b[0m\u001b[2;37m | \u001b[0m\u001b[38;5;141m69%\u001b[0m \u001b[38;5;141m100k\u001b[0m\u001b[2;37m | \u001b[0m\u001b[2;37mReading the typings\u001b[0m"
+    "content": "\u001b[38;5;81mCode Builder: Build rows mod\u001b[0m\u001b[2;37m | \u001b[0m\u001b[2;37m[opus\u001b[0m\u001b[38;5;222m·high\u001b[0m\u001b[2;37m]\u001b[0m\u001b[2;37m | \u001b[0m\u001b[38;5;141m69%\u001b[0m \u001b[38;5;141m200k\u001b[0m\u001b[2;37m | \u001b[0m\u001b[2;37mReading the typings\u001b[0m"
   },
   {
     "name": "theme, failed, hot",
@@ -663,11 +663,11 @@ export const GOLDEN: readonly Golden[] = [
       "effort": "high",
       "startTime": 1763460000000,
       "cwd": "/work",
-      "contextWindowSize": 178571,
-      "tokenCount": 150000
+      "contextWindowSize": 357142,
+      "tokenCount": 300000
     },
     "columns": 120,
-    "content": "\u001b[38;5;222mfailed \u001b[0m\u001b[38;5;81mCode Builder: Build rows mod\u001b[0m\u001b[2;37m | \u001b[0m\u001b[2;37m[opus\u001b[0m\u001b[38;5;222m·high\u001b[0m\u001b[2;37m]\u001b[0m\u001b[2;37m | \u001b[0m\u001b[38;5;177m84%\u001b[0m \u001b[38;5;177m150k\u001b[0m\u001b[2;37m | \u001b[0m\u001b[2;37mReading the typings\u001b[0m"
+    "content": "\u001b[38;5;222mfailed \u001b[0m\u001b[38;5;81mCode Builder: Build rows mod\u001b[0m\u001b[2;37m | \u001b[0m\u001b[2;37m[opus\u001b[0m\u001b[38;5;222m·high\u001b[0m\u001b[2;37m]\u001b[0m\u001b[2;37m | \u001b[0m\u001b[38;5;177m84%\u001b[0m \u001b[38;5;177m300k\u001b[0m\u001b[2;37m | \u001b[0m\u001b[2;37mReading the typings\u001b[0m"
   },
   {
     "name": "theme, crit",
@@ -684,11 +684,11 @@ export const GOLDEN: readonly Golden[] = [
       "effort": "high",
       "startTime": 1763460000000,
       "cwd": "/work",
-      "contextWindowSize": 176470,
-      "tokenCount": 150001
+      "contextWindowSize": 352940,
+      "tokenCount": 300001
     },
     "columns": 120,
-    "content": "\u001b[38;5;81mCode Builder: Build rows mod\u001b[0m\u001b[2;37m | \u001b[0m\u001b[2;37m[opus\u001b[0m\u001b[38;5;222m·high\u001b[0m\u001b[2;37m]\u001b[0m\u001b[2;37m | \u001b[0m\u001b[38;5;205m85%\u001b[0m \u001b[38;5;205m150k\u001b[0m\u001b[2;37m | \u001b[0m\u001b[2;37mReading the typings\u001b[0m"
+    "content": "\u001b[38;5;81mCode Builder: Build rows mod\u001b[0m\u001b[2;37m | \u001b[0m\u001b[2;37m[opus\u001b[0m\u001b[38;5;222m·high\u001b[0m\u001b[2;37m]\u001b[0m\u001b[2;37m | \u001b[0m\u001b[38;5;205m85%\u001b[0m \u001b[38;5;205m300k\u001b[0m\u001b[2;37m | \u001b[0m\u001b[2;37mReading the typings\u001b[0m"
   },
   {
     "name": "theme of temperatures only",
@@ -706,10 +706,10 @@ export const GOLDEN: readonly Golden[] = [
       "startTime": 1763460000000,
       "cwd": "/work",
       "contextWindowSize": 200000,
-      "tokenCount": 60000
+      "tokenCount": 120000
     },
     "columns": 120,
-    "content": "\u001b[1;36mCode Builder: Build rows mod\u001b[00m\u001b[0;37m | \u001b[00m\u001b[0;37m[opus\u001b[00m\u001b[1;33m·high\u001b[00m\u001b[0;37m]\u001b[00m\u001b[0;37m | \u001b[00m\u001b[38;5;117m30%\u001b[00m \u001b[38;5;141m60k\u001b[00m\u001b[0;37m | \u001b[00m\u001b[0;37mReading the typings\u001b[00m"
+    "content": "\u001b[1;36mCode Builder: Build rows mod\u001b[00m\u001b[0;37m | \u001b[00m\u001b[0;37m[opus\u001b[00m\u001b[1;33m·high\u001b[00m\u001b[0;37m]\u001b[00m\u001b[0;37m | \u001b[00m\u001b[38;5;141m60%\u001b[00m \u001b[38;5;141m120k\u001b[00m\u001b[0;37m | \u001b[00m\u001b[0;37mReading the typings\u001b[00m"
   },
   {
     "name": "theme forms, cool and warm",
@@ -727,10 +727,10 @@ export const GOLDEN: readonly Golden[] = [
       "startTime": 1763460000000,
       "cwd": "/work",
       "contextWindowSize": 200000,
-      "tokenCount": 60000
+      "tokenCount": 120000
     },
     "columns": 120,
-    "content": "\u001b[38;5;81mCode Builder: Build rows mod\u001b[00m\u001b[0;37m | \u001b[00m\u001b[0;37m[opus\u001b[00m\u001b[1;33m·high\u001b[00m\u001b[0;37m]\u001b[00m\u001b[0;37m | \u001b[00m\u001b[34m30%\u001b[00m \u001b[35m60k\u001b[00m\u001b[0;37m | \u001b[00m\u001b[0;37mReading the typings\u001b[00m"
+    "content": "\u001b[38;5;81mCode Builder: Build rows mod\u001b[00m\u001b[0;37m | \u001b[00m\u001b[0;37m[opus\u001b[00m\u001b[1;33m·high\u001b[00m\u001b[0;37m]\u001b[00m\u001b[0;37m | \u001b[00m\u001b[35m60%\u001b[00m \u001b[35m120k\u001b[00m\u001b[0;37m | \u001b[00m\u001b[0;37mReading the typings\u001b[00m"
   },
   {
     "name": "theme forms, hot and crit",
@@ -747,10 +747,10 @@ export const GOLDEN: readonly Golden[] = [
       "effort": "high",
       "startTime": 1763460000000,
       "cwd": "/work",
-      "contextWindowSize": 176470,
-      "tokenCount": 150000
+      "contextWindowSize": 352940,
+      "tokenCount": 300000
     },
     "columns": 120,
-    "content": "\u001b[38;5;81mCode Builder: Build rows mod\u001b[00m\u001b[0;37m | \u001b[00m\u001b[0;37m[opus\u001b[00m\u001b[1;33m·high\u001b[00m\u001b[0;37m]\u001b[00m\u001b[0;37m | \u001b[00m\u001b[91m85%\u001b[00m \u001b[36m150k\u001b[00m\u001b[0;37m | \u001b[00m\u001b[0;37mReading the typings\u001b[00m"
+    "content": "\u001b[38;5;81mCode Builder: Build rows mod\u001b[00m\u001b[0;37m | \u001b[00m\u001b[0;37m[opus\u001b[00m\u001b[1;33m·high\u001b[00m\u001b[0;37m]\u001b[00m\u001b[0;37m | \u001b[00m\u001b[91m85%\u001b[00m \u001b[36m300k\u001b[00m\u001b[0;37m | \u001b[00m\u001b[0;37mReading the typings\u001b[00m"
   }
 ]

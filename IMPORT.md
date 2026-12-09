@@ -13,6 +13,7 @@ with it.
 - [Layout](#layout)
 - [Import procedure](#import-procedure)
 - [Groups, in import order](#groups-in-import-order)
+- [Models](#models)
 - [What to adapt](#what-to-adapt)
 - [Pieces that the user supplies](#pieces-that-the-user-supplies)
 - [Updates](#updates)
@@ -84,11 +85,13 @@ this guide, from the user, and from the user's own context files.
 
 ## Groups, in import order
 
-Take the base group first, because groups 2 to 9 assume it. Groups 10 to
-12 stand alone. Groups 10 and 11 read only their own files, the theme file,
-and the status-line payload. Group 12 needs only the todo app. The skill
-groups come before the agents, because the agents preload skills, and
-Claude Code skips a missing preload with a warning in the debug log only.
+Take the base group first, because groups 2 to 9 assume it. Groups 10 to 12
+stand alone. Groups 10 and 11 read only their own files, the theme file, and
+the status-line payload, and group 10 also reads the account limits that
+Claude Code saves in `~/.claude.json`. Group 12 needs only the installed todo
+app. The skill groups come before the agents, because the agents preload
+skills, and Claude Code skips a missing preload with a warning in the debug
+log only.
 
 ### The core in one answer
 
@@ -96,12 +99,13 @@ Claude Code skips a missing preload with a warning in the debug log only.
 a question, apart from the tool check and the diff before an overwrite.
 Each other core group asks first:
 
-- Group 1: the Fable budget rules, and the facts for `local-context`.
+- Group 1: the budget rules ("Budget rules"), and the facts and the model
+  table for `local-context`.
 - Group 2: the agent account ("Agent-account premise").
 - Group 3: the fork rule of `onboard-a-project`, with the answer of group 2.
 - Group 4: the languages that she works in ("Language slot").
 - Group 6: her token for the github MCP server, or none.
-- Group 7: the models of her plan ("Model pins").
+- Group 7: the models of her plan ("Models").
 - Group 8: the style as her default, or installed and not selected.
 
 ### Core
@@ -114,16 +118,18 @@ Each other core group asks first:
 | 4 | Language slot | `skills/python-style`, `skills/pixi-dev-env` | `python-style` builds on `software-engineering`. `pixi-dev-env` needs `pixi` and `direnv`. |
 | 5 | Writing | `skills/markdown-style`, `skills/writing-for-agents`, `skills/work-orders`, `skills/adr-write`, `skills/adr-directory`, `skills/adr-retrospective` | `markdown-style` needs `markdownlint-cli2`. `work-orders` names `The Reviewer` and the skills of groups 2 to 4. The ADR skills name each other. |
 | 6 | Security review | `skills/contributor-profile`, `mcp-servers/github.json.template` | `contributor-profile` needs `gh`. The template needs her token ("Pieces that the user supplies"). |
-| 7 | Agents | `agents/*.md`, `agents/.markdownlint-cli2.jsonc` | Every agent preloads `universal` and `local-context`. Other preloads and the dispatch lists are in "Agents" below. The pins need Opus, Sonnet, and Haiku. |
+| 7 | Agents | `agents/*.md`, `agents/.markdownlint-cli2.jsonc` | Every agent preloads `universal` and `local-context`. Other preloads and the dispatch lists are in "Agents" below. Each pin names the model of one tier ("Models"). |
 | 8 | Output style | `output-styles/cognitive.md`, `output-styles/.markdownlint-cli2.jsonc`, `skills/prose-markers` | The style points at `universal`. The fragment does not select it: she selects it with `"outputStyle": "Cognitive"`. |
 
 Core pieces, one line each:
 
 - `CLAUDE.md`: the main-thread rules: conversation, scope, config
   locations, the advisor, model budget, routing, and dispatch.
-- `universal`: the rules for every agent: environment, standing rules, the
-  ASD-STE100 register, the self-improvement loop, and the skill triggers.
-- `local-context`: a starter for the facts of her machine and her account.
+- `universal`: the rules for every agent: environment, standing rules, web
+  conduct, the ASD-STE100 register, the self-improvement loop, and the
+  skill triggers.
+- `local-context`: a starter for the facts of her machine and her account,
+  with the model table.
 - `git-workflow`: signing, where git runs, shared-repository hazards, and
   one logical change per commit.
 - `commit-message`: the Conventional Commits header, the subject and body
@@ -145,7 +151,9 @@ Core pieces, one line each:
   `FILE-TYPES.md` and `SKILL-MECHANICS.md`. `UPSTREAM.md` and `LICENSE`
   record its upstream source, and `agents/openai.yaml` is Codex metadata
   that Claude Code does not read.
-- `work-orders`: the riders and the review lenses of a work order.
+- `work-orders`: the riders of a work order, the "Order feedback" rider
+  among them, the size and limits of an order to The Engineer, and the
+  review lenses.
 - `adr-write`: one ADR file in the canonical format.
 - `adr-directory`: a grouped ADR directory for a major change.
 - `adr-retrospective`: the architecture from before a project adopted ADRs,
@@ -162,30 +170,35 @@ Core pieces, one line each:
 
 ### Agents
 
-Each line gives the role, the model and effort pin, the preloads beyond
-`universal` and `local-context`, and the agents that it dispatches.
+Each line gives the role, the model tier and effort of the pin, the
+preloads beyond `universal` and `local-context`, and the agents that it
+dispatches.
 
-- The Engineer (opus, xhigh, memory): implements a scoped change under the
-  `tdd` cycle. Preloads `git-workflow`, `software-engineering`, and `tdd`.
-  Dispatches The Reviewer, The Researcher, The Investigator, The Scout, The
-  Mechanic, Tron, and `general-purpose`.
-- The Investigator (opus, xhigh): root-cause analysis, bulk reading, and
-  standards audits. It returns findings and never fixes. Dispatches The
-  Scout and The Researcher.
-- The Librarian (opus, high): documents, indexes, and agent context files.
-  Dispatches The Researcher, The Investigator, and The Scout.
-- The Mechanic (sonnet, high, memory): fully specified bulk edits. It has
-  no Agent tool.
-- The Researcher (opus, high, memory): a graded source list with no
-  verdict. Dispatches The Scout.
-- The Reviewer (sonnet, high): ranked findings on a diff against named
-  lenses. Its tools leave out Edit, Write, and Agent. Preloads
-  `software-engineering` and `tdd`, and reads the lenses in `work-orders`.
-- The Scout (haiku, high): read-only recon. It has no Agent tool.
-- Tron (opus, xhigh): security triage of a PR, review of external code,
-  and security audits, with the read tools of the github MCP server.
-  Preloads `contributor-profile`. Dispatches The Scout on Sonnet, The
-  Researcher, and The Investigator.
+- The Engineer (strong agent model, xhigh, memory): implements a scoped change
+  under the `tdd` cycle. Preloads `git-workflow`, `software-engineering`, and
+  `tdd`. Dispatches The Reviewer, The Researcher, The Investigator, The Scout,
+  The Mechanic, Tron, and `general-purpose`.
+- The Investigator (strong agent model, xhigh): root-cause analysis, bulk
+  reading, and standards audits. It returns findings and never fixes.
+  Dispatches The Scout and The Researcher.
+- The Librarian (strong agent model, high): documents, indexes, and agent
+  context files. Dispatches The Researcher, The Investigator, and The Scout.
+- The Mechanic (mid agent model, high, memory): fully specified bulk edits. It
+  has no Agent tool.
+- The Researcher (strong agent model, high, memory): a graded source list with
+  no verdict. Dispatches The Scout.
+- The Reviewer (mid agent model, high): ranked findings on a diff against
+  named lenses, at three levels: the in-cycle review that The Engineer orders
+  at the pin, and the final review and the outside PR review that the main
+  thread orders on the strong agent model. Its tools leave out Edit, Write,
+  and Agent. Preloads `software-engineering` and `tdd`, and reads the lenses
+  in `work-orders`.
+- The Scout (small fast model, high): recon. It changes nothing except its
+  scratch files, in its own scratch directory. It has no Agent tool.
+- Tron (strong agent model, xhigh): security triage of a PR, review of
+  external code, and security audits, with the read tools of the github MCP
+  server. Preloads `contributor-profile`. Dispatches The Scout on the mid
+  agent model, The Researcher, and The Investigator.
 
 The definitions name each other. `CLAUDE.md` (routing), `universal`
 (`Tron`), `work-orders` (The Reviewer), and the core fragment (the
@@ -217,9 +230,9 @@ Core fragment keys, in `dot-claude/settings.fragment.json`:
 | # | Group | Pieces | Depends on |
 | ---: | --- | --- | --- |
 | 9 | Reminder hooks | `hooks/agent-context-reminder.sh`, `hooks/test-idioms-reminder.sh`, `hooks/se-skill-reminder.sh`, `hooks` key | Each prints JSON for Claude Code and names the skills that it reminds of. The two edit hooks need `jq`. |
-| 10 | Status line | `statusline-command.sh`, `statusline-critter.py`, `.statusline-theme`, `statusLine` key | Needs `jq`, `git`, `python3`, and, for the Fable figure, the `claude` CLI and `timeout`. |
+| 10 | Status line | `statusline-command.sh`, `statusline-critter.py`, `.statusline-theme`, `statusLine` key | Needs `jq`, `git`, `python3`, and, for the line-5 gauge, the `claude` CLI and `timeout`. |
 | 11 | Subagent rows | `mods/subagent-rows/`, `statusline-subagents.sh`, `env` key | Reads `~/.claude/.statusline-theme` when it exists. |
-| 12 | Todo app | `skills/todo`, `permissions.allow` key | Needs `btodo` and a checkout of the todo app ("Pieces that the user supplies"). Take it only when she uses the app. |
+| 12 | Todo app | `skills/todo`, `permissions.allow` key | Needs an installed `btodo` that has the `skill` command ("Pieces that the user supplies"). Take it only when she uses the app. |
 
 Optional pieces, one line each:
 
@@ -236,11 +249,12 @@ Optional pieces, one line each:
   environment, user and host, and the path. Line 2: the session name, the
   git branch with its change counts, and the PR. Line 3: the model, the
   effort, and the output style. Line 4: the cache hit rate, the context
-  size, and the five-hour limit bar. Line 5: a weekly gauge of the Fable
-  limit against the all-models limit. For the Fable figure, it starts
-  `claude -p "/usage"` in the background at most once per five minutes,
-  after a failed fetch too. It writes `~/.claude/.fable-usage-cache` and a
-  lock file beside it. Without Fable, see "Fable budget rules".
+  size, and the five-hour limit bar. On an account without a five-hour
+  limit, line 4 shows `[∞]` in place of the bar. Line 5: a weekly gauge of
+  the main-thread model limit against the all-models limit. For the
+  main-thread model figure, it starts `claude -p "/usage"` in the background
+  at most once per five minutes, after a failed fetch too. It writes a cache
+  file and a lock file in `~/.claude/`. See "Budget rules".
 - `statusline-critter.py`: draws an animated figure on the right of the
   status line, and keeps its frame counters in `~/.claude/.statusline-anim/`.
   An optional file `~/.claude/.statusline-critter` names the figure.
@@ -256,7 +270,7 @@ Optional pieces, one line each:
   which finds it two folders above the mod.
 - `todo`: the operating rules for `btodo`, and a record convention for
   orders and refills. The app's own manual holds the commands, and the
-  skill points at it by a placeholder path.
+  skill reads it from the installed app with `btodo skill`.
 
 Each hook is its own choice. Optional fragment keys, in
 `dot-claude-optional/settings.fragment.json`: `hooks` holds one entry per
@@ -267,6 +281,26 @@ agent runs the app without a prompt. Merge only the
 entries of the pieces that she installs, because a hook entry that names a
 missing script fails on every matching event. Replace the placeholder in
 `CLAUDE_CODE_PLUGIN_DIRS` with the absolute path of her `~/.claude`.
+
+## Models
+
+Each file here names a model by its tier, not by its product name. The
+"Models" section of `local-context` defines each tier and binds it to a
+`model` value. The main thread and every agent load that table at run time,
+so a tier binds to any model that her plan offers. No piece needs a
+particular model.
+
+| Tier | Owner's pick | Where she changes it |
+| --- | --- | --- |
+| main-thread model | Fable | Her own `model` setting. The export sets neither `model` nor `advisorModel`. |
+| strong agent model | Opus (`opus`) | The table, and the `model:` line of The Engineer, The Investigator, The Librarian, The Researcher, and Tron |
+| mid agent model | Sonnet (`sonnet`) | The table, and the `model:` line of The Mechanic and The Reviewer |
+| small fast model | Haiku (`haiku`) | The table, and the `model:` line of The Scout |
+
+The main-thread model is her local setting, and she keeps it. For an agent
+tier, change the table row and its `model:` lines together, on her word.
+Line 5 of the status line finds the main-thread model limit by the owner's
+model name ("Budget rules").
 
 ## What to adapt
 
@@ -301,30 +335,22 @@ never the export.
     The main thread and each agent without a `tools:` list hold them, and
     Tron disallows them. Ask her whether the token gets
     write scopes. A read-only token keeps every MCP write out.
-- **Fable budget rules** (groups 1, 5, 10). They assume an account with
-  Fable access and a weekly Fable limit, and a main thread on Fable. The
-  owner sets `model` and `advisorModel` to Fable in her own settings, and
-  the fragment leaves both keys out. Without Fable, ask her about each site,
-  and keep the heading "Model budget delegation", because `universal` and
+- **Budget rules** (groups 1, 10). They assume a plan with a weekly limit
+  of its own for the main-thread model, and an advisor on the main-thread
+  model. When her plan or her settings differ, ask her about each site, and
+  keep the heading "Model budget delegation", because `universal` and
   `work-orders` point at it:
-  - `CLAUDE.md` "Advisor": the whole section rests on a main thread and an
-    advisor on Fable. Drop it, or restate it for her main-thread model.
-  - `CLAUDE.md` "Model budget delegation": the opening paragraph (the Fable
-    limit, the main thread on Fable, fewer Fable turns), the Routing bullet
-    on `The Mechanic` (Fable turns), and the Dispatch bullet that passes
-    `model: fable` to `The Reviewer`. Restate each for the limits of her
-    plan and her strongest model.
-  - `work-orders`: the first standing rule names "an Opus or Fable agent".
-  - `statusline-command.sh`: the "Fable weekly limit" block and the line-5
-    gauge. Without Fable, line 5 shows the unknown state, a `?` and two
-    empty halves, and the background job still runs `claude -p "/usage"`
-    once every five minutes. On her word, remove that block and line 5
-    from her copy, so that the fetch stops too.
-- **Model pins** (group 7). The definitions pin `opus`, `sonnet`, and
-  `haiku`. Tron passes `model: sonnet` to The Scout, and `CLAUDE.md`
-  ("Dispatch") passes `model: fable` to The Reviewer. When her plan lacks a
-  model, change each `model:` line and each dispatch override that names it
-  to a model that she has, on her word.
+  - `CLAUDE.md` "Advisor": the whole section rests on an advisor on the
+    main-thread model. Drop it, or restate it for her advisor.
+  - `CLAUDE.md` "Model budget delegation": the opening paragraph (the
+    main-thread model limit, fewer main-thread model turns) and the Routing
+    bullet on `The Mechanic`. Restate each for the limits of her plan.
+  - `statusline-command.sh`: the weekly-limit block and the line-5 gauge.
+    The block reads the limit of the owner's main-thread model by its name.
+    Without that limit, line 5 shows the unknown state, a `?` and two empty
+    halves, and the background job still runs `claude -p "/usage"` once
+    every five minutes. On her word, change the name in her copy, or remove
+    the block and line 5, so that the fetch stops too.
 - **Language slot** (groups 3, 4, 9). `python-style` is the one language
   skill, and the Rust references sit in `software-engineering/references/`
   (`*-rs.md`). `software-engineering`, `tdd`, `test-driven-refactor`,
@@ -341,20 +367,18 @@ never the export.
   when the piece sits at its mirror path. Find the sites with
   `rg -n --hidden '~/\.claude|\$HOME/\.claude|/\.claude/' <export dir>`, and
   fix each site of a piece that she places elsewhere.
-- **`local-context` starter** (group 1). It holds the frontmatter and two
-  headings, "Machine" and "GitHub account", each with one line that says
-  what belongs there. Fill it with her answers. `commit-message` reads the
-  marker name from "GitHub account", and `github` reads the account names
-  from it. Without a separate agent account, that section holds her login,
-  the marker name of her main-thread agent, and the place where her token
-  lives ("Agent-account premise"). Import it once: an update never
-  overwrites her filled copy.
-- **Todo app** (group 12). The `todo` skill names the app's manual as
-  `<battodo checkout>/SKILL.md`. Replace both `<battodo checkout>` sites
-  with the absolute path of her checkout of the app. Then, on her word,
-  add this section to her `~/.claude/CLAUDE.md`, so that every todo
-  operation loads the skill, also one that the skill description does not
-  catch:
+- **`local-context` starter** (group 1). It holds the frontmatter and three
+  headings. "Machine" and "GitHub account" each hold one line that says what
+  belongs there. "Models" holds the model table ("Models" above). Fill it with
+  her answers. `commit-message` reads the marker name from "GitHub account",
+  and `github` reads the account names from it. Without a separate agent
+  account, that section holds her login, the marker name of her main-thread
+  agent, and the place where her token lives ("Agent-account premise"). Import
+  it once: an update never overwrites her filled copy. When an update adds a
+  section to the starter, add that section to her copy by hand.
+- **Todo app** (group 12). On her word, add this section to her
+  `~/.claude/CLAUDE.md`, so that every todo operation loads the skill, also
+  one that the skill description does not catch:
 
   ```markdown
   ## Todo list workflow
@@ -380,8 +404,9 @@ never the export.
   with `claude mcp list`. The token stays in that file only.
 - **The todo app**, for group 12: `battodo`, at
   <https://github.com/lundybernard/battodo>. Its `README.md` gives the
-  install of the `btodo` command. Its `SKILL.md` is the manual that the
-  `todo` skill reads. Install it only on her order.
+  install of the `btodo` command. The `todo` skill reads the manual that
+  `btodo skill` prints, so the installed `btodo` must have the `skill`
+  command. Install it only on her order.
 - **Her memory.** Three agents set `memory: user`, and each starts with an
   empty memory directory.
 - **Project paths.** A path such as `docs/decisions/README.md` in the ADR
@@ -389,7 +414,9 @@ never the export.
 
 ## Updates
 
-Each later export is one commit on this repo. To take an update:
+Each later export is one commit on this repo. `CHANGELOG.md` says in plain
+words what each export changes and which change needs her action. To take an
+update:
 
 1. Run `git pull`. Read the hash in `~/.claude/agent-context-import.md`.
 2. List the change: `git log --oneline <hash>..HEAD` and

@@ -69,6 +69,21 @@ repo's context files override its defaults for that repo.
   runs the tool, it compares that hash with the last commit of the config
   file: a changed config voids the lift.
 
+## Web conduct
+
+An agent that reads a third-party site as a source follows these rules.
+
+- The agent changes no state on the site: it adds nothing to a cart,
+  creates no account, and submits no form.
+- A 403 or 429 from a host ends the agent's requests to that host for the
+  task, in every tool and on every path, and the agent reports the blocked
+  URL to its caller.
+- A host is one hostname: a documented public API on another hostname of
+  the same service stays open, because the owner offers that API to
+  automated clients.
+- These rules keep the site owner's controls in force, because a block and
+  a rate limit are the owner's answer to automated reads.
+
 ## Register: ASD-STE100
 
 Every durable artifact an agent writes follows this register: code comments,

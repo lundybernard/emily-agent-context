@@ -15,7 +15,7 @@ Write the message terse and exact. Prefer the why to the what.
 The message follows two standards, which this skill does not restate:
 
 1. **Conventional Commits 1.0.0** (conventionalcommits.org/en/v1.0.0): header
-   `type(scope): description`, `!` and `BREAKING CHANGE:` footers, trailers.
+   `type(scope): description`, `!` and `BREAKING-CHANGE:` footers, trailers.
 2. **Chris Beams, "How to Write a Git Commit Message"** (cbea.ms/git-commit).
 
 ## Register
@@ -75,7 +75,10 @@ close the message in one contiguous block, with the references first and no
 blank line between them. Write `Resolves`, not `Fixes` or `Closes`: the change
 resolves the issue, and the ticket closes once a reviewer confirms it. The
 kernel reserves `Fixes:` for a commit SHA. Keep the colon, so git reads the line
-as a trailer and GitHub still links the issue.
+as a trailer and GitHub still links the issue. Write a breaking-change footer
+in that block as `BREAKING-CHANGE:`, the form with a hyphen. Git does not read
+`BREAKING CHANGE:` as a trailer, so that line can stop git from reading the
+block, the `Assisted-by` line included.
 
 Write one `Assisted-by: <harness>:<model>` line per distinct assistant that
 materially contributed. Put the lines in chronological order, with no duplicate

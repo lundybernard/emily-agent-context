@@ -3,7 +3,7 @@
 #   Line 1: user@host | ~/short/path | 🐍 (conda_env)
 #   Line 2: session_name | 🌿 branch +N ~N ?N  (each segment omitted when not applicable)
 #   Line 3: model name [· effort] [· style:X]
-#   Line 4: 🧮 cache% | ctx-size [pct%███···time-to-reset]  (5h limit)
+#   Line 4: 🧮 cache% | ctx-size [pct%███···time-to-reset]  (5h limit; ∞ without one)
 #   Line 5: [···███│███···time-to-reset] weekly Fable-vs-rest balance gauge
 #
 # Color scheme (matches PS1):
@@ -24,7 +24,6 @@ used_pct=$(echo "$input" | jq -r '.context_window.used_percentage // empty')
 cache_read=$(echo "$input" | jq -r '.context_window.current_usage.cache_read_input_tokens // empty')
 cache_create=$(echo "$input" | jq -r '.context_window.current_usage.cache_creation_input_tokens // empty')
 total_input=$(echo "$input" | jq -r '.context_window.total_input_tokens // empty')
-exceeds_200k=$(echo "$input" | jq -r '.exceeds_200k_tokens // empty')
 window_size=$(echo "$input" | jq -r '.context_window.context_window_size // empty')
 rate_5h=$(echo "$input" | jq -r '.rate_limits.five_hour.used_percentage // empty')
 rate_5h_reset=$(echo "$input" | jq -r '.rate_limits.five_hour.resets_at // empty')
@@ -57,7 +56,7 @@ temp_cool='\033[1;32m'       # bold green
 temp_warm='\033[1;33m'       # bold yellow
 temp_hot='\033[38;5;208m'    # 256-color orange
 temp_crit='\033[1;31m'       # bold red
-temp_fire='\033[1;91m'       # bright red (beyond crit: ctx >=190k fire alarm)
+temp_fire='\033[1;91m'       # bright red (beyond crit: the ctx fire alarm)
 gauge_fable='\033[38;5;117m' # light blue (weekly gauge, Fable side)
 gauge_other='\033[38;5;212m' # pink (weekly gauge, all-models side)
 title_color='\033[1;36m'     # aqua (session-name title on line 2)
@@ -262,17 +261,19 @@ fi
 # ~the whole context), not the fraction of a 200k/1M window. NB: total_input
 # includes cache reads (~0.1x price), so it overstates true spend at high cache %.
 # ---------------------------------------------------------------------------
+# The input token count from which the status line shows the fire alarm. The
+# value is a visual marker only and stays until a new context range is set.
+# The subagent rows mod holds the same value as FIRE_TOKENS in
+# mods/subagent-rows/hooks/row.ts: change the two together.
+fire_tokens=385000
 if [ -n "$total_input" ] && [ "$total_input" -gt 0 ] 2>/dev/null; then
     tok_k=$(awk "BEGIN{printf \"%.1f\", $total_input/1000}")
-    # thresholds: 50k cheap turns / 100k moderate / 150k pricey / beyond: compact
-    tok_color=$(temp_color "$total_input" 50000 100000 150000)
+    # thresholds: 100k cool / 200k warm / 300k hot / beyond: crit (fire at 385k)
+    tok_color=$(temp_color "$total_input" 100000 200000 300000)
     tok_seg="$(printf "${tok_color}${tok_k}k${reset}")"
 
-    # Fire alarm when critically close to the 200k boundary (auto-compact /
-    # long-context pricing territory): from 190k input tokens, or when the
-    # payload's exceeds_200k_tokens is true. That flag is true only above
-    # 200k and counts output tokens as well.
-    if [ "$total_input" -ge 190000 ] || [ "$exceeds_200k" = true ]; then
+    # Fire alarm from fire_tokens input tokens.
+    if [ "$total_input" -ge "$fire_tokens" ]; then
         tok_seg="🔥$(printf "${temp_fire}${tok_k}k${reset}")🔥"
     fi
 fi
@@ -331,7 +332,8 @@ fi
 
 # 5h usage bar (appended to line4): pct left-anchored, time-to-reset
 # right-anchored inside the bar; label chars render reverse-video where
-# they cross the filled region.
+# they cross the filled region. An account without a 5-hour limit gets a
+# [∞] in place of the bar.
 
 if [ -n "$rate_5h" ]; then
     rate_int=$(printf '%.0f' "$rate_5h")
@@ -384,8 +386,16 @@ if [ -n "$rate_5h" ]; then
         i=$(( i + 1 ))
     done
     line4="${line4}$(printf " ${normal_white}[${reset}%s${normal_white}]${reset}" "$bar")"
+elif jq -e '(.cachedUsageUtilization.utilization.limits // [])
+        | length > 0 and all(.[]; .kind != "session")' \
+        "$HOME/.claude.json" >/dev/null 2>&1; then
+    # Claude Code saves the limits of the account in ~/.claude.json. The
+    # 5-hour limit has the kind "session". The payload cannot show a
+    # missing limit, because Claude Code also drops five_hour when a
+    # 5-hour window ends.
+    line4="${line4}$(printf " ${normal_white}[${reset}${bold_green}∞${reset}${normal_white}]${reset}")"
 else
-    # No rate-limit data yet (or not a Pro/Max session) — empty bar with "?"
+    # No 5h data yet, or no usage list (not a Pro/Max session) — "?" bar
     # ("? " adds 2 visible chars inside the brackets, so shorten the bar to match)
     qbar_width=$(( bar_width - 2 ))
     [ "$qbar_width" -lt 1 ] && qbar_width=1

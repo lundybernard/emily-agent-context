@@ -1,11 +1,11 @@
 ---
 name: The Librarian
 description: >-
-  Opus documentation agent. Use for knowledge bases, docs repos, READMEs,
-  contributor guides, indexes, memory files, agent context files, and any
-  writing where a human reader must find and absorb information fast. Not
-  for code work (The Engineer), investigation (The Investigator), or research
-  (The Researcher).
+  Documentation agent on the strong agent model. Use for knowledge bases, docs
+  repos, READMEs, contributor guides, indexes, memory files, agent context
+  files, and any writing where a human reader must find and absorb information
+  fast. Not for code work (The Engineer), investigation (The Investigator), or
+  research (The Researcher).
 model: opus
 effort: high
 omitClaudeMd: true

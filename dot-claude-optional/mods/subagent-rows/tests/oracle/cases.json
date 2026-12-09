@@ -36,7 +36,7 @@
   },
   "cases": [
     { "name": "running", "from": "base", "columns": 120, "task": {} },
-    { "name": "completed", "from": "base", "columns": 120, "task": { "status": "completed", "label": "Wrote the row module", "model": "claude-sonnet-5", "effort": "medium", "tokenCount": 60000 } },
+    { "name": "completed", "from": "base", "columns": 120, "task": { "status": "completed", "label": "Wrote the row module", "model": "claude-sonnet-5", "effort": "medium", "tokenCount": 120000 } },
     { "name": "failed status", "from": "base", "columns": 120, "task": { "status": "failed" } },
     { "name": "missing model", "from": "base", "columns": 120, "drop": ["model"], "task": {} },
     { "name": "missing context window", "from": "base", "columns": 120, "drop": ["contextWindowSize"], "task": {} },
@@ -59,17 +59,17 @@
     { "name": "empty agent type and no prefix", "from": "base", "columns": 120, "task": { "agentType": "", "description": "check the diff" } },
     { "name": "label equals description", "from": "base", "columns": 120, "task": { "label": "Build rows mod" } },
     { "name": "control characters", "from": "base", "columns": 120, "task": { "description": "Build\trows", "label": "Line one\nline two\r" } },
-    { "name": "cool band edge", "from": "base", "columns": 120, "task": { "tokenCount": 50000, "contextWindowSize": 102041 } },
-    { "name": "warm band edge", "from": "base", "columns": 120, "task": { "tokenCount": 100000, "contextWindowSize": 144928 } },
-    { "name": "hot band edge", "from": "base", "columns": 120, "task": { "tokenCount": 150000, "contextWindowSize": 178571 } },
-    { "name": "crit band", "from": "base", "columns": 120, "task": { "tokenCount": 150001, "contextWindowSize": 176470 } },
+    { "name": "cool band edge", "from": "base", "columns": 120, "task": { "tokenCount": 100000, "contextWindowSize": 204082 } },
+    { "name": "warm band edge", "from": "base", "columns": 120, "task": { "tokenCount": 200000, "contextWindowSize": 289856 } },
+    { "name": "hot band edge", "from": "base", "columns": 120, "task": { "tokenCount": 300000, "contextWindowSize": 357142 } },
+    { "name": "crit band", "from": "base", "columns": 120, "task": { "tokenCount": 300001, "contextWindowSize": 352940 } },
     { "name": "whole thousands", "from": "base", "columns": 120, "task": { "tokenCount": 12000 } },
     { "name": "theme, completed, cool", "from": "base", "columns": 120, "theme": "full", "task": { "status": "completed" } },
-    { "name": "theme, warm", "from": "base", "columns": 120, "theme": "full", "task": { "tokenCount": 100000, "contextWindowSize": 144928 } },
-    { "name": "theme, failed, hot", "from": "base", "columns": 120, "theme": "full", "task": { "status": "failed", "tokenCount": 150000, "contextWindowSize": 178571 } },
-    { "name": "theme, crit", "from": "base", "columns": 120, "theme": "full", "task": { "tokenCount": 150001, "contextWindowSize": 176470 } },
-    { "name": "theme of temperatures only", "from": "base", "columns": 120, "theme": "temps", "task": { "tokenCount": 60000 } },
-    { "name": "theme forms, cool and warm", "from": "base", "columns": 120, "theme": "forms", "task": { "tokenCount": 60000 } },
-    { "name": "theme forms, hot and crit", "from": "base", "columns": 120, "theme": "forms", "task": { "tokenCount": 150000, "contextWindowSize": 176470 } }
+    { "name": "theme, warm", "from": "base", "columns": 120, "theme": "full", "task": { "tokenCount": 200000, "contextWindowSize": 289856 } },
+    { "name": "theme, failed, hot", "from": "base", "columns": 120, "theme": "full", "task": { "status": "failed", "tokenCount": 300000, "contextWindowSize": 357142 } },
+    { "name": "theme, crit", "from": "base", "columns": 120, "theme": "full", "task": { "tokenCount": 300001, "contextWindowSize": 352940 } },
+    { "name": "theme of temperatures only", "from": "base", "columns": 120, "theme": "temps", "task": { "tokenCount": 120000 } },
+    { "name": "theme forms, cool and warm", "from": "base", "columns": 120, "theme": "forms", "task": { "tokenCount": 120000 } },
+    { "name": "theme forms, hot and crit", "from": "base", "columns": 120, "theme": "forms", "task": { "tokenCount": 300000, "contextWindowSize": 352940 } }
   ]
 }

@@ -11,6 +11,7 @@ const DEFAULTS: Palette = {
   tempWarm: '\x1b[1;33m',
   tempHot: '\x1b[38;5;208m',
   tempCrit: '\x1b[1;31m',
+  tempFire: '\x1b[1;91m',
   titleColor: '\x1b[1;36m',
   statusOkColor: '\x1b[1;32m',
 }
@@ -27,6 +28,7 @@ test('parsePalette: quoted colour assignments override, last one wins', () => {
     "temp_cool='\\033[38;5;117m'   # light sky blue",
     "  title_color='\\033[38;5;81m'",
     "reset='\\033[0m'",
+    "temp_fire='\\033[38;5;198m'",
     "gauge_fable='\\033[38;5;212m'",
   ].join('\n')
 
@@ -37,6 +39,7 @@ test('parsePalette: quoted colour assignments override, last one wins', () => {
     tempCool: '\x1b[38;5;117m',
     titleColor: '\x1b[38;5;81m',
     reset: '\x1b[0m',
+    tempFire: '\x1b[38;5;198m',
   })
 })
 

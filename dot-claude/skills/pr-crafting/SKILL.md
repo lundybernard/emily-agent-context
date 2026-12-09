@@ -51,14 +51,24 @@ section or skill that owns its detail.
 2. **Build.** Compose the sequence under the sections below: one scope,
    mechanical first, no churn, bisectability. Issue-driven work
    carries `Resolves: #<issue>` on the commit that completes it.
-   `/commit-message` owns the trailer block. Done when the full gate passes
-   at the tip and each commit meets "Bisectability".
+   `/commit-message` owns the trailer block. Commit in small steps while you
+   work. Before the first push for review, combine the commits into one commit
+   per change that a developer cares about, and fold each fix into the commit
+   that needs it. A red/green pair stays where `/tdd` calls for one.
+   A commit that "Ordering: mechanical first" or `/git-workflow`
+   ("One logical change per commit") sets apart, such as a reformat, a
+   refactor, or a CI change, also stays its own commit.
+   Done when the full gate passes at the tip, each commit meets
+   "Bisectability", and each commit holds one whole change.
 3. **Ready for review.** Run the repo's own pre-review tasks. Its
    `AGENTS.md` or contributor guide names them and the counts to report.
    The PR body is a table of contents: a bullet per logical change, one
    verification line, reviewer notes. The commits and the diff carry the
-   evidence, so a reader finishes the body in a minute. A body that an
-   agent writes ends with the `Assisted-by` trailer lines that
+   evidence, so a reader finishes the body in a minute. A proof claim says
+   exactly what its proof script tests, such as a match at the tip and not
+   at each commit, because the reviewer reads the claim as the scope of
+   the check. A body that an agent writes ends with the `Assisted-by`
+   trailer lines that
    `/commit-message` (Trailers) defines: the line of the agent that writes
    the body, and one line per agent that wrote the branch, with no
    duplicate line. The PR then names its agents in the same form as its
@@ -120,7 +130,10 @@ Mechanical and structural commits precede the behavior changes that depend on
 them:
 
 - **Reformat first.** Apply the formatter in its own commit before any
-  commit that edits the same files.
+  commit that edits the same files. When the formatter clears findings of a
+  rule that has its own fix commit, the reviewer notes name those sites, so
+  that the reviewer can account for each finding that the fix commit does
+  not touch.
 - **Refactor first.** Ground-work, a small structural move that the change
   needs and the existing tests cover, lands as its own no-behavior-change
   commit before the code inside it changes. For example, split a large

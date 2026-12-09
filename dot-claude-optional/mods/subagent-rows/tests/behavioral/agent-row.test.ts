@@ -55,6 +55,12 @@ const THEMED_ROW =
   '\x1b[0;37m | \x1b[00m\x1b[38;5;117m6%\x1b[00m ' +
   '\x1b[38;5;117m12.3k\x1b[00m' +
   '\x1b[0;37m | \x1b[00m\x1b[0;37mReading the typings\x1b[00m'
+const FIRE_ROW =
+  '\x1b[1;36mCode Builder: Build rows mod\x1b[00m' +
+  '\x1b[0;37m | \x1b[00m\x1b[0;37m[opus\x1b[00m\x1b[1;33m·high\x1b[00m' +
+  '\x1b[0;37m]\x1b[00m' +
+  '\x1b[0;37m | \x1b[00m\x1b[1;32m39%\x1b[00m 🔥\x1b[1;91m385k\x1b[00m🔥' +
+  '\x1b[0;37m | \x1b[00m\x1b[0;37mReading the typings\x1b[00m'
 
 test('a subagent row shows title, model, context use, activity', async (
   $,
@@ -79,6 +85,15 @@ test("an agent with no effort of its own shows its last request's", async (
   await drawRow($, { ...noEffort, lastRequest: LAST_REQUEST })
 
   expect(bodies).toEqual([REQUEST_EFFORT_ROW])
+})
+
+test('a row from 385k tokens shows the fire alarm', async ($, on) => {
+  on('env.get', () => ({ value: HOME }))
+  const bodies = engineBodies(on)
+
+  await drawRow($, { ...AGENT, tokenCount: 385000, contextWindowSize: 1e6 })
+
+  expect(bodies).toEqual([FIRE_ROW])
 })
 
 test('the theme file recolours the row', async ($, on) => {

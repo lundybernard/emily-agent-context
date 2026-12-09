@@ -7,6 +7,7 @@ export type Palette = {
   tempWarm: string
   tempHot: string
   tempCrit: string
+  tempFire: string
   titleColor: string
   statusOkColor: string
 }
@@ -20,6 +21,7 @@ const DEFAULT_PALETTE: Palette = {
   tempWarm: '\x1b[1;33m',
   tempHot: '\x1b[38;5;208m',
   tempCrit: '\x1b[1;31m',
+  tempFire: '\x1b[1;91m',
   titleColor: '\x1b[1;36m',
   statusOkColor: '\x1b[1;32m',
 }
@@ -36,6 +38,7 @@ const THEME_NAMES = new Map<string, keyof Palette>([
   ['temp_warm', 'tempWarm'],
   ['temp_hot', 'tempHot'],
   ['temp_crit', 'tempCrit'],
+  ['temp_fire', 'tempFire'],
   ['title_color', 'titleColor'],
   ['status_ok_color', 'statusOkColor'],
 ])

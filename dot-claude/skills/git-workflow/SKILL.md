@@ -44,6 +44,10 @@ default setting, git refuses the bare push. Read the fetched ref
 `git ls-remote`, not `FETCH_HEAD`, because the next session's fetch rewrites
 `FETCH_HEAD`.
 
+A scratch clone of a shared repository uses `git clone --no-hardlinks` or a
+`file://` URL, and nobody runs `chmod -R` on a scratch tree, because a
+local-path clone shares object files with its source by hardlink.
+
 ## One logical change per commit
 
 A commit holds one logical change: one fix, one feature step, one refactor,

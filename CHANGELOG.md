@@ -1,0 +1,104 @@
+# Changelog
+
+Each entry is one export, newest first. The group numbers are the import
+groups of `IMPORT.md`.
+
+## 2026-12-08
+
+### How to update
+
+1. Run `git pull` in your clone.
+2. Do each item of "Action needed".
+3. Pick the changes below that you want.
+4. Tell your agent: "Read `IMPORT.md`, Updates, and walk me through it."
+
+### Action needed
+
+- **Todo app (group 12).** The `todo` skill now needs an installed `btodo`
+  that has the `skill` command. With an older `btodo`, the skill stops and
+  reports a stale install.
+- **Models (groups 1, 5, 7).** Every file now names a model by its tier,
+  such as "strong agent model". Check the table in `IMPORT.md`, Models.
+  Then copy the new "Models" section of the `local-context` starter into
+  your own `local-context`, because an update never overwrites your copy.
+
+### Group 1: Base
+
+- The main thread guards only the steps that cannot be undone.
+- The main thread looks on disk for a project skill of a repo before its
+  first order in that repo.
+- The main thread orders a merge and a ref delete as two separate orders.
+- The main thread orders each final review and each outside PR review from
+  The Reviewer on the strong agent model.
+- After a final review, the main thread checks that each fix answers a
+  finding, and it orders a new review for a larger fix.
+- The main thread lets an order skip The Engineer's in-cycle review only
+  for commits that never ship.
+- After each run, the main thread reads the usage line and the "Order
+  feedback" section, and it improves its next order of that kind.
+- An agent that reads a third-party site follows the new "Web conduct" section
+  of `universal`: it changes nothing on the site, and it stops its requests to a
+  host after a 403 or 429.
+
+### Group 2: Git and GitHub
+
+- An agent writes a breaking-change footer as `BREAKING-CHANGE:`, so that
+  git still reads the trailer block.
+- An agent makes a scratch clone of a shared repo with `--no-hardlinks` or a
+  `file://` URL, and never runs `chmod -R` on it.
+- An agent combines its commits into one commit per change before the first
+  push for review.
+- A PR body states exactly what each proof script tests.
+- The reviewer notes of a PR name the sites that a reformat commit cleared.
+
+### Group 4: Language slot
+
+- An agent puts a tool that the user orders from conda-forge in the conda
+  table, and it reports the tool as a departure from the template.
+- The lint task names each Python script without a `.py` suffix, because
+  `ruff check` skips such a file in a folder.
+- An agent sets `precision = 2` beside a coverage floor.
+
+### Group 5: Writing
+
+- An order to The Engineer states its difficulty, its commit count, its
+  token target, and its tool-call cap.
+- Every order ends with the "Order feedback" rider.
+- An order to a smaller model that reads the web carries the web-conduct
+  rule.
+- An order names only files that exist and that the task needs.
+- A review order names its level in its first line.
+- A final review also checks each requirement that the order states.
+
+### Group 7: Agents
+
+- The Engineer ends each round that adds PR commits with an in-cycle review,
+  and only a rename, a typo, or a one-line fix with a test is exempt.
+- The Engineer calls the advisor once per batch of small tasks, and during
+  a known procedure only on a stop or a deviation.
+- The Reviewer applies the final review lenses only in a final review.
+- The Reviewer writes "Security not judged" when it saw no security problem.
+- The Investigator marks evidence that does not name its version or model.
+- The Researcher runs each Wayback Machine lookup itself, one at a time.
+- The Researcher obeys a site block that its memory records, from the first
+  request of a new task.
+- The Scout writes scratch files in its own scratch directory, and it leaves
+  Wayback Machine lookups to its caller.
+- An outside PR review goes to The Reviewer, not to Tron.
+
+### Group 10: Status line
+
+- The context size changes colour at 100k, 200k, and 300k tokens, and it
+  shows a fire alarm from 385k.
+- On an account without a five-hour limit, the status line shows `[∞]` in
+  place of the five-hour bar.
+
+### Group 11: Subagent rows
+
+- Each agent row uses the same colour bands and the same fire alarm as the
+  status line.
+
+## 2026-11-23
+
+First exports: the core groups 1 to 8 and the optional groups 9 to 11, then
+the `todo` skill (group 12) with its refill convention.

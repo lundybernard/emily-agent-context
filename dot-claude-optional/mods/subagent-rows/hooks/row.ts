@@ -33,12 +33,20 @@ const COLUMNS = 80
 const FILL_BANDS = [49, 69, 84] as const
 
 /** The highest cool, warm and hot values of the token count. */
-const TOKEN_BANDS = [50000, 100000, 150000] as const
+const TOKEN_BANDS = [100000, 200000, 300000] as const
+
+/**
+ * The token count from which the row shows the fire alarm. The value is a
+ * visual marker only and stays until a new context range is set.
+ * statusline-command.sh, two folders above this mod, holds the same value as
+ * `fire_tokens`: change the two together.
+ */
+const FIRE_TOKENS = 385000
 
 /**
  * Formats the row body, or undefined for an agent with no model or no
  * context window: `[✓ ]<agent>: <assignment> | [<model>·<effort>] |
- * <pct>% <tok>k | <activity>`.
+ * <pct>% [🔥]<tok>k[🔥] | <activity>`.
  */
 export const formatRow = (
   agent: RowAgent,
@@ -59,8 +67,14 @@ export const formatRow = (
   const description = flatten(agent.description)
   const label = flatten(agent.label)
   const title = formatTitle(flatten(agent.type), description)
+  const alarm = agent.tokenCount >= FIRE_TOKENS
+  const fire = alarm ? '🔥' : ''
+  const tokenColor = alarm
+    ? palette.tempFire
+    : grade(agent.tokenCount, TOKEN_BANDS, palette)
   const plain =
-    `${mark}${title} | [${family}${effort}] | ${pct}% ${thousands}k | `
+    `${mark}${title} | [${family}${effort}] | ` +
+    `${pct}% ${fire}${thousands}k${fire} | `
   const activity = cut(
     label === description ? '' : label,
     (agent.columns ?? COLUMNS) - [...plain].length - 2,
@@ -75,8 +89,9 @@ export const formatRow = (
     paint(palette.normalWhite, ']') +
     separator +
     paint(grade(pct, FILL_BANDS, palette), `${pct}%`) +
-    ' ' +
-    paint(grade(agent.tokenCount, TOKEN_BANDS, palette), `${thousands}k`) +
+    ` ${fire}` +
+    paint(tokenColor, `${thousands}k`) +
+    fire +
     (activity && separator + paint(palette.normalWhite, activity))
   )
 }

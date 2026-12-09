@@ -3,6 +3,43 @@
 Each entry is one export, newest first. The group numbers are the import
 groups of `IMPORT.md`.
 
+## 2026-12-09
+
+### How to update
+
+1. Run `git pull` in your clone.
+2. Do each item of "Action needed".
+3. Pick the changes below that you want.
+4. Tell your agent: "Read `IMPORT.md`, Updates, and walk me through it."
+
+### Action needed
+
+- **Names and pronouns (group 1).** Copy the new "Names and pronouns"
+  section of the `local-context` starter into your own `local-context`,
+  because an update never overwrites your copy. Fill in the name of your
+  main-thread agent and your pronouns, and move your marker name there from
+  "GitHub account".
+
+### Group 1: Base
+
+- The main-thread agent calls itself The Orchestrator, or the name that
+  `local-context` sets in its place.
+- Every agent refers to the user with the pronouns that `local-context`
+  sets, and the default is they/them.
+- The main thread signs its `Assisted-by` line with the name of the
+  main-thread agent as its marker name.
+
+### Import guide and repository
+
+- The import agent refers to every person in gender-neutral words.
+- The import agent asks once, at setup, whether the user keeps the default
+  name and the neutral pronouns or picks their own.
+- `README.md` states the intended use: a public log that you read, and take
+  specific changes from by hand with `IMPORT.md`.
+- `README.md` describes the feedback route: issues and pull requests are
+  welcome, and each pull request gets a review and a security review.
+- The repository carries the MIT License in `LICENSE`.
+
 ## 2026-12-08
 
 ### How to update
@@ -102,3 +139,5 @@ groups of `IMPORT.md`.
 
 First exports: the core groups 1 to 8 and the optional groups 9 to 11, then
 the `todo` skill (group 12) with its refill convention.
+
+<!-- markdownlint-configure-file {"MD024": {"siblings_only": true}} -->

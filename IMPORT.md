@@ -47,41 +47,41 @@ this guide, from the user, and from the user's own context files.
    `output-styles/.markdownlint-cli2.jsonc`, and `.statusline-theme`. Done
    when you hold the list of the paths that exist both there and here.
 2. **Agree the scope.** Show the user the groups below, with the one-line
-   summary of each, and ask about one group per question. When she asks for
-   "the core", she takes groups 1 to 8: ask only the questions of "The core
-   in one answer" below. Done when each group has her answer: take it,
-   leave it, or later.
-3. **Import each group she takes, in the order below.**
+   summary of each, and ask about one group per question. When the user
+   asks for "the core", they take groups 1 to 8: ask only the questions of
+   "The core in one answer" below. Done when each group has the user's
+   answer: take it, leave it, or later.
+3. **Import each group that the user takes, in the order below.**
    - Check each tool that the group's row names, with `command -v <tool>`,
-     and with `gh auth status` for `gh`. Report a missing tool to her, and
-     install it only on her order. A piece fails at its first use without
-     its tool, so she decides: install the tool, take the group anyway, or
-     leave it.
+     and with `gh auth status` for `gh`. Report a missing tool to the user,
+     and install it only on the user's order. A piece fails at its first
+     use without its tool, so the user decides: install the tool, take the
+     group anyway, or leave it.
    - Copy each file to its mirror path, dotfiles included. Before you
-     overwrite an existing file, show her
-     `diff -u ~/.claude/<path> <export dir>/<path>`, and copy only on her
-     word, because the existing file can hold her own edits.
+     overwrite an existing file, show the user
+     `diff -u ~/.claude/<path> <export dir>/<path>`, and copy only on their
+     word, because the existing file can hold their own edits.
    - Merge each settings fragment key by key into `~/.claude/settings.json`.
      Never replace that file. Objects merge. Arrays (`permissions.allow`,
      `permissions.deny`, each hook list) take the new entries at the end,
-     without duplicates. A key that she already sets keeps her value
-     unless she chooses the new one. Show her the diff of the merged file,
-     then write it, then run `jq empty ~/.claude/settings.json`.
+     without duplicates. A key that the user already sets keeps the user's
+     value unless they choose the new one. Show the user the diff of the
+     merged file, then write it, then run `jq empty ~/.claude/settings.json`.
    - Before you install a script (a hook, the status line, or the mod),
-     read it in full. Tell her what it runs, what it reads, and what it
-     writes, then ask. A script runs on every matching event with her
-     permissions.
+     read it in full. Tell the user what it runs, what it reads, and what
+     it writes, then ask. A script runs on every matching event with the
+     user's permissions.
    - Apply the items of "What to adapt" that name the group.
 
    Done when each file of the group is copied or declined, and each key of
    its fragment is merged or declined.
 4. **Record the import** in `~/.claude/agent-context-import.md`: the date,
    the commit hash of this repo (`git rev-parse HEAD`), and each piece that
-   she took, declined, or adapted. Done when the file holds all three. The
-   next update diffs from that hash.
-5. **Check the result.** Ask her to start a new session, so that each piece
-   loads. Then check that the skills and agents that she took appear in
-   the skill listing and in `/agents`. Done when each one appears.
+   the user took, declined, or adapted. Done when the file holds all three.
+   The next update diffs from that hash.
+5. **Check the result.** Ask the user to start a new session, so that each
+   piece loads. Then check that the skills and agents that the user took
+   appear in the skill listing and in `/agents`. Done when each one appears.
 
 ## Groups, in import order
 
@@ -103,10 +103,10 @@ Each other core group asks first:
   table for `local-context`.
 - Group 2: the agent account ("Agent-account premise").
 - Group 3: the fork rule of `onboard-a-project`, with the answer of group 2.
-- Group 4: the languages that she works in ("Language slot").
-- Group 6: her token for the github MCP server, or none.
-- Group 7: the models of her plan ("Models").
-- Group 8: the style as her default, or installed and not selected.
+- Group 4: the languages that the user works in ("Language slot").
+- Group 6: the user's token for the github MCP server, or none.
+- Group 7: the models of the user's plan ("Models").
+- Group 8: the style as the user's default, or installed and not selected.
 
 ### Core
 
@@ -117,9 +117,9 @@ Each other core group asks first:
 | 3 | Code | `skills/software-engineering`, `skills/tdd`, `skills/test-driven-refactor`, `skills/onboard-a-project` | Each points at "the language skill" (group 4). The Rust references in `software-engineering/references/` need `cargo`. |
 | 4 | Language slot | `skills/python-style`, `skills/pixi-dev-env` | `python-style` builds on `software-engineering`. `pixi-dev-env` needs `pixi` and `direnv`. |
 | 5 | Writing | `skills/markdown-style`, `skills/writing-for-agents`, `skills/work-orders`, `skills/adr-write`, `skills/adr-directory`, `skills/adr-retrospective` | `markdown-style` needs `markdownlint-cli2`. `work-orders` names `The Reviewer` and the skills of groups 2 to 4. The ADR skills name each other. |
-| 6 | Security review | `skills/contributor-profile`, `mcp-servers/github.json.template` | `contributor-profile` needs `gh`. The template needs her token ("Pieces that the user supplies"). |
+| 6 | Security review | `skills/contributor-profile`, `mcp-servers/github.json.template` | `contributor-profile` needs `gh`. The template needs the user's token ("Pieces that the user supplies"). |
 | 7 | Agents | `agents/*.md`, `agents/.markdownlint-cli2.jsonc` | Every agent preloads `universal` and `local-context`. Other preloads and the dispatch lists are in "Agents" below. Each pin names the model of one tier ("Models"). |
-| 8 | Output style | `output-styles/cognitive.md`, `output-styles/.markdownlint-cli2.jsonc`, `skills/prose-markers` | The style points at `universal`. The fragment does not select it: she selects it with `"outputStyle": "Cognitive"`. |
+| 8 | Output style | `output-styles/cognitive.md`, `output-styles/.markdownlint-cli2.jsonc`, `skills/prose-markers` | The style points at `universal`. The fragment does not select it: the user selects it with `"outputStyle": "Cognitive"`. |
 
 Core pieces, one line each:
 
@@ -164,7 +164,8 @@ Core pieces, one line each:
   with a placeholder for the token.
 - `cognitive.md`: the `Cognitive` style for main-thread chat: the
   ASD-STE100 register, emoji line markers, and short lines.
-- `prose-markers`: a copy of the style's markers that she invokes by hand.
+- `prose-markers`: a copy of the style's markers that the user invokes by
+  hand.
 - The two `.markdownlint-cli2.jsonc` files let a definition body and a
   style body start without a heading.
 
@@ -203,7 +204,7 @@ dispatches.
 The definitions name each other. `CLAUDE.md` (routing), `universal`
 (`Tron`), `work-orders` (The Reviewer), and the core fragment (the
 `Agent(...)` allows) also name agents. Take all eight, or edit each site
-that names an agent that she leaves out.
+that names an agent that the user leaves out.
 
 Core fragment keys, in `dot-claude/settings.fragment.json`:
 
@@ -213,15 +214,15 @@ Core fragment keys, in `dot-claude/settings.fragment.json`:
 - `attribution.pr` is the line that Claude Code tells the agent to end each
   PR description with. The agent fills the two angle-bracket slots with its
   bare model id and its agent name, so the slots are not literal text. A
-  rule of her own about attribution, such as a `CLAUDE.md` line, takes
-  precedence over both values.
+  rule of the user's own about attribution, such as a `CLAUDE.md` line,
+  takes precedence over both values.
 - `permissions.allow` lets the main thread dispatch five of the agents
   without a prompt.
 - `permissions.deny` blocks `egrep`, for the search rule of `universal`.
   It also disables the built-in Explore and Plan agents, so that no agent
   dispatches them. The reason is
   `CLAUDE.md` ("Dispatch"), which names a pinned agent on every dispatch.
-  She keeps Explore and Plan when she leaves those two entries out.
+  The user keeps Explore and Plan when they leave those two entries out.
 - `skillOverrides` shows `universal` by name only in the skill listing,
   because `CLAUDE.md` imports its full text.
 
@@ -232,7 +233,7 @@ Core fragment keys, in `dot-claude/settings.fragment.json`:
 | 9 | Reminder hooks | `hooks/agent-context-reminder.sh`, `hooks/test-idioms-reminder.sh`, `hooks/se-skill-reminder.sh`, `hooks` key | Each prints JSON for Claude Code and names the skills that it reminds of. The two edit hooks need `jq`. |
 | 10 | Status line | `statusline-command.sh`, `statusline-critter.py`, `.statusline-theme`, `statusLine` key | Needs `jq`, `git`, `python3`, and, for the line-5 gauge, the `claude` CLI and `timeout`. |
 | 11 | Subagent rows | `mods/subagent-rows/`, `statusline-subagents.sh`, `env` key | Reads `~/.claude/.statusline-theme` when it exists. |
-| 12 | Todo app | `skills/todo`, `permissions.allow` key | Needs an installed `btodo` that has the `skill` command ("Pieces that the user supplies"). Take it only when she uses the app. |
+| 12 | Todo app | `skills/todo`, `permissions.allow` key | Needs an installed `btodo` that has the `skill` command ("Pieces that the user supplies"). Take it only when the user uses the app. |
 
 Optional pieces, one line each:
 
@@ -278,84 +279,89 @@ hook script, `statusLine` the entry of group 10,
 `env.CLAUDE_CODE_PLUGIN_DIRS` the mod folder of group 11, and
 `permissions.allow` the `btodo` and `btd` commands of group 12, so that the
 agent runs the app without a prompt. Merge only the
-entries of the pieces that she installs, because a hook entry that names a
-missing script fails on every matching event. Replace the placeholder in
-`CLAUDE_CODE_PLUGIN_DIRS` with the absolute path of her `~/.claude`.
+entries of the pieces that the user installs, because a hook entry that
+names a missing script fails on every matching event. Replace the
+placeholder in `CLAUDE_CODE_PLUGIN_DIRS` with the absolute path of the
+user's `~/.claude`.
 
 ## Models
 
 Each file here names a model by its tier, not by its product name. The
 "Models" section of `local-context` defines each tier and binds it to a
 `model` value. The main thread and every agent load that table at run time,
-so a tier binds to any model that her plan offers. No piece needs a
+so a tier binds to any model that the user's plan offers. No piece needs a
 particular model.
 
-| Tier | Owner's pick | Where she changes it |
+| Tier | Owner's pick | Where the user changes it |
 | --- | --- | --- |
-| main-thread model | Fable | Her own `model` setting. The export sets neither `model` nor `advisorModel`. |
+| main-thread model | Fable | The user's own `model` setting. The export sets neither `model` nor `advisorModel`. |
 | strong agent model | Opus (`opus`) | The table, and the `model:` line of The Engineer, The Investigator, The Librarian, The Researcher, and Tron |
 | mid agent model | Sonnet (`sonnet`) | The table, and the `model:` line of The Mechanic and The Reviewer |
 | small fast model | Haiku (`haiku`) | The table, and the `model:` line of The Scout |
 
-The main-thread model is her local setting, and she keeps it. For an agent
-tier, change the table row and its `model:` lines together, on her word.
+The main-thread model is the user's local setting, and the user keeps it.
+For an agent tier, change the table row and its `model:` lines together, on
+the user's word.
 Line 5 of the status line finds the main-thread model limit by the owner's
 model name ("Budget rules").
 
 ## What to adapt
 
-Ask the user about each item when you import its group, and edit her copy,
-never the export.
+Ask the user about each item when you import its group, and edit the user's
+copy, never the export.
 
 - **Agent-account premise** (groups 1, 2, 3, 6). `github`, `pr-crafting`,
   `onboard-a-project`, `commit-message`, and `git-workflow` assume that the
   agent works under its own GitHub account, separate from the human's
-  account. The human is the operator: she approves writes on other
-  accounts' threads, merges, and holds the account keys. The agent has its
-  own fork, its own signing key, and a marker name. When her agent writes
-  under her own account, propose this default, and edit her copies on her
-  word, `github` first, because the other skills point at it:
-  - `github`: each write appears under her name, so each write needs her
-    word, on her own threads too. Rule 3 of "Where the account may post"
-    then covers every write. She is both the account owner and the
-    operator.
+  account. The human is the operator: the operator approves writes on
+  other accounts' threads, merges, and holds the account keys. The agent
+  has its own fork, its own signing key, and a marker name. When the user's
+  agent writes under the user's own account, propose this default, and edit
+  the user's copies on their word, `github` first, because the other skills
+  point at it:
+  - `github`: each write appears under the user's name, so each write needs
+    the user's word, on the user's own threads too. Rule 3 of "Where the
+    account may post" then covers every write. The user is both the account
+    owner and the operator.
   - `git-workflow` ("Signing") and `github` ("Commit identity"): commits
-    carry her git identity, signed with her key, or unsigned when she has
-    no key.
+    carry the user's git identity, signed with the user's key, or unsigned
+    when the user has no key.
   - `onboard-a-project` (step 3) and `pr-crafting` ("Branch name", stage
-    5): "the agent's fork" becomes her fork. She approves and merges.
+    5): "the agent's fork" becomes the user's fork. The user approves and
+    merges.
   - Marker name: a short name that she picks for her main-thread agent.
     `commit-message` (Trailers) puts it in the bracket of the main thread's
     `Assisted-by` line. Write it in the "GitHub account" section of
     `local-context`, with her login and the place where her token lives.
   - `universal` (Standing rules): keep the robot prefix and the closing
-    `Assisted-by` line on forge prose. Under her account, they are the only
-    mark that tells a reader that an agent wrote the text.
-  - The github MCP server (group 6): its write tools act under her token.
-    The main thread and each agent without a `tools:` list hold them, and
-    Tron disallows them. Ask her whether the token gets
+    `Assisted-by` line on forge prose. Under the user's account, they are
+    the only mark that tells a reader that an agent wrote the text.
+  - The github MCP server (group 6): its write tools act under the user's
+    token. The main thread and each agent without a `tools:` list hold
+    them, and Tron disallows them. Ask the user whether the token gets
     write scopes. A read-only token keeps every MCP write out.
 - **Budget rules** (groups 1, 10). They assume a plan with a weekly limit
   of its own for the main-thread model, and an advisor on the main-thread
-  model. When her plan or her settings differ, ask her about each site, and
-  keep the heading "Model budget delegation", because `universal` and
-  `work-orders` point at it:
+  model. When the user's plan or settings differ, ask the user about each
+  site, and keep the heading "Model budget delegation", because
+  `universal` and `work-orders` point at it:
   - `CLAUDE.md` "Advisor": the whole section rests on an advisor on the
-    main-thread model. Drop it, or restate it for her advisor.
+    main-thread model. Drop it, or restate it for the user's advisor.
   - `CLAUDE.md` "Model budget delegation": the opening paragraph (the
     main-thread model limit, fewer main-thread model turns) and the Routing
-    bullet on `The Mechanic`. Restate each for the limits of her plan.
+    bullet on `The Mechanic`. Restate each for the limits of the user's
+    plan.
   - `statusline-command.sh`: the weekly-limit block and the line-5 gauge.
     The block reads the limit of the owner's main-thread model by its name.
     Without that limit, line 5 shows the unknown state, a `?` and two empty
     halves, and the background job still runs `claude -p "/usage"` once
-    every five minutes. On her word, change the name in her copy, or remove
-    the block and line 5, so that the fetch stops too.
+    every five minutes. On the user's word, change the name in their copy,
+    or remove the block and line 5, so that the fetch stops too.
 - **Language slot** (groups 3, 4, 9). `python-style` is the one language
   skill, and the Rust references sit in `software-engineering/references/`
   (`*-rs.md`). `software-engineering`, `tdd`, `test-driven-refactor`,
   `onboard-a-project`, `work-orders`, The Engineer, and The Reviewer point at
-  "the language skill". For each language that she works in, a language
+  "the language skill". For each language that the user works in, a language
   skill supplies the runner, the test layout, and the idioms, plus an idioms
   file in `references/`. Add one trigger line per language skill to
   `universal` ("Skill triggers"), next to the `/python-style` line.
@@ -366,7 +372,7 @@ never the export.
   optional fragment, the status-line scripts, and the mod. Each path holds
   when the piece sits at its mirror path. Find the sites with
   `rg -n --hidden '~/\.claude|\$HOME/\.claude|/\.claude/' <export dir>`, and
-  fix each site of a piece that she places elsewhere.
+  fix each site of a piece that the user places elsewhere.
 - **`local-context` starter** (group 1). It holds the frontmatter and three
   headings. "Machine" and "GitHub account" each hold one line that says what
   belongs there. "Models" holds the model table ("Models" above). Fill it with
@@ -376,7 +382,7 @@ never the export.
   agent, and the place where her token lives ("Agent-account premise"). Import
   it once: an update never overwrites her filled copy. When an update adds a
   section to the starter, add that section to her copy by hand.
-- **Todo app** (group 12). On her word, add this section to her
+- **Todo app** (group 12). On the user's word, add this section to their
   `~/.claude/CLAUDE.md`, so that every todo operation loads the skill, also
   one that the skill description does not catch:
 
@@ -391,14 +397,14 @@ never the export.
 - **Claude Code built-ins**: the agents `general-purpose`, `Explore`, and
   `Plan`; `/security-review` and `/simplify`; the commands `/usage`,
   `/model`, `/effort`, and `/agents`; and the `advisor` tool.
-- **Tools on her PATH**: `rg` (the search rule of `universal`; The
+- **Tools on the user's PATH**: `rg` (the search rule of `universal`; The
   Reviewer, The Scout, and Tron search through Bash), `jq`, `git`, `gh`
   logged in (`contributor-profile`, `github`, Tron), `markdownlint-cli2`,
   `python3`, and, for their groups only, `pixi`, `direnv`, `cargo`, and the
   `claude` CLI with `timeout`.
 - **The github MCP server**, for the `mcp__github__*` read tools of Tron.
   Tron falls back to read-only `gh` without it. Copy the template to a
-  file outside every repo, put her token in place of
+  file outside every repo, put the user's token in place of
   `REPLACE_WITH_GITHUB_PAT`, then run
   `claude mcp add-json github "$(cat <token file>)" -s user` and check it
   with `claude mcp list`. The token stays in that file only.
@@ -406,30 +412,30 @@ never the export.
   <https://github.com/lundybernard/battodo>. Its `README.md` gives the
   install of the `btodo` command. The `todo` skill reads the manual that
   `btodo skill` prints, so the installed `btodo` must have the `skill`
-  command. Install it only on her order.
-- **Her memory.** Three agents set `memory: user`, and each starts with an
-  empty memory directory.
+  command. Install it only on the user's order.
+- **The user's memory.** Three agents set `memory: user`, and each starts
+  with an empty memory directory.
 - **Project paths.** A path such as `docs/decisions/README.md` in the ADR
   skills names a file in the repo where the agent works, not in this export.
 
 ## Updates
 
 Each later export is one commit on this repo. `CHANGELOG.md` says in plain
-words what each export changes and which change needs her action. To take an
-update:
+words what each export changes and which change needs the user's action. To
+take an update:
 
 1. Run `git pull`. Read the hash in `~/.claude/agent-context-import.md`.
 2. List the change: `git log --oneline <hash>..HEAD` and
    `git diff --stat <hash> HEAD -- dot-claude dot-claude-optional`.
-3. For each changed file that she imported, compare her copy with the old
-   export, `git show <hash>:<path>`, to find her own edits. Show her the
-   export change and her edits side by side, and apply the change on her
-   word.
+3. For each changed file that the user imported, compare the user's copy
+   with the old export, `git show <hash>:<path>`, to find their own edits.
+   Show the user the export change and their edits side by side, and apply
+   the change on their word.
 4. Offer each new file as in step 2 of the procedure. Report each removed
-   file, and delete her copy only on her word.
+   file, and delete the user's copy only on their word.
 5. Write the new hash and the changed pieces into the record.
 
-Done when each changed, new, and removed file has her answer, and the record
-holds the new hash.
+Done when each changed, new, and removed file has the user's answer, and the
+record holds the new hash.
 
 <!-- markdownlint-configure-file {"MD013": {"tables": false}} -->

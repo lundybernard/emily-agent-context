@@ -99,8 +99,9 @@ log only.
 a question, apart from the tool check and the diff before an overwrite.
 Each other core group asks first:
 
-- Group 1: the budget rules ("Budget rules"), and the facts and the model
-  table for `local-context`.
+- Group 1: the name of the main-thread agent and the user's pronouns
+  ("Names and pronouns"), the budget rules ("Budget rules"), and the facts
+  and the model table for `local-context`.
 - Group 2: the agent account ("Agent-account premise").
 - Group 3: the fork rule of `onboard-a-project`, with the answer of group 2.
 - Group 4: the languages that the user works in ("Language slot").
@@ -128,8 +129,9 @@ Core pieces, one line each:
 - `universal`: the rules for every agent: environment, standing rules, web
   conduct, the ASD-STE100 register, the self-improvement loop, and the
   skill triggers.
-- `local-context`: a starter for the facts of her machine and her account,
-  with the model table.
+- `local-context`: a starter for the facts of the user's machine and
+  account, the name of the main-thread agent, the user's pronouns, and the
+  model table.
 - `git-workflow`: signing, where git runs, shared-repository hazards, and
   one logical change per commit.
 - `commit-message`: the Conventional Commits header, the subject and body
@@ -310,6 +312,22 @@ model name ("Budget rules").
 Ask the user about each item when you import its group, and edit the user's
 copy, never the export.
 
+- **Names and pronouns** (group 1). Ask these two questions once, at the
+  start of group 1, before you write a file:
+  - The export calls the main-thread agent "The Orchestrator". Does the
+    user keep that name, or give the agent a name of their own?
+  - Every shared file refers to the user in gender-neutral words, "the
+    user" and "they". Does the user keep that default, or give their own
+    pronouns?
+
+  Until the user answers, you call the main-thread agent The Orchestrator,
+  and you refer to the user as "they". Write both answers in the "Names
+  and pronouns" section of the user's `local-context`, never in a shared
+  file, so that the shared files stay neutral and an update leaves the
+  answers in place. The name replaces "The Orchestrator" for the main
+  thread, and it is also the marker name that `commit-message` (Trailers)
+  puts in the bracket of the main thread's `Assisted-by` line. To rename
+  the agent later, the user edits that one line of `local-context`.
 - **Agent-account premise** (groups 1, 2, 3, 6). `github`, `pr-crafting`,
   `onboard-a-project`, `commit-message`, and `git-workflow` assume that the
   agent works under its own GitHub account, separate from the human's
@@ -329,10 +347,9 @@ copy, never the export.
   - `onboard-a-project` (step 3) and `pr-crafting` ("Branch name", stage
     5): "the agent's fork" becomes the user's fork. The user approves and
     merges.
-  - Marker name: a short name that she picks for her main-thread agent.
-    `commit-message` (Trailers) puts it in the bracket of the main thread's
-    `Assisted-by` line. Write it in the "GitHub account" section of
-    `local-context`, with her login and the place where her token lives.
+  - `local-context` ("GitHub account"): the user's login and the place
+    where their token lives. The marker name is the name of the main-thread
+    agent ("Names and pronouns").
   - `universal` (Standing rules): keep the robot prefix and the closing
     `Assisted-by` line on forge prose. Under the user's account, they are
     the only mark that tells a reader that an agent wrote the text.
@@ -373,15 +390,17 @@ copy, never the export.
   when the piece sits at its mirror path. Find the sites with
   `rg -n --hidden '~/\.claude|\$HOME/\.claude|/\.claude/' <export dir>`, and
   fix each site of a piece that the user places elsewhere.
-- **`local-context` starter** (group 1). It holds the frontmatter and three
+- **`local-context` starter** (group 1). It holds the frontmatter and four
   headings. "Machine" and "GitHub account" each hold one line that says what
-  belongs there. "Models" holds the model table ("Models" above). Fill it with
-  her answers. `commit-message` reads the marker name from "GitHub account",
-  and `github` reads the account names from it. Without a separate agent
-  account, that section holds her login, the marker name of her main-thread
-  agent, and the place where her token lives ("Agent-account premise"). Import
-  it once: an update never overwrites her filled copy. When an update adds a
-  section to the starter, add that section to her copy by hand.
+  belongs there. "Names and pronouns" holds the two defaults ("Names and
+  pronouns" above). "Models" holds the model table ("Models" above). Fill it
+  with the user's answers. `commit-message` reads the marker name from
+  "Names and pronouns", and `github` reads the account names from "GitHub
+  account". Without a separate agent account, "GitHub account" holds the
+  user's login and the place where their token lives ("Agent-account
+  premise"). Import it once: an update never overwrites the user's filled
+  copy. When an update adds a section to the starter, add that section to
+  the user's copy by hand.
 - **Todo app** (group 12). On the user's word, add this section to their
   `~/.claude/CLAUDE.md`, so that every todo operation loads the skill, also
   one that the skill description does not catch:

@@ -14,7 +14,19 @@ This section holds the agent's account, the admin, shared paths, and time zone.
 
 ## GitHub account
 
-This section holds the agent's GitHub login, marker name, and credential setup.
+This section holds the agent's GitHub login and credential setup.
+
+## Names and pronouns
+
+The shared files call the main-thread agent The Orchestrator, and they refer
+to the user as "the user" or "they". This section holds the choices of this
+account, so that the shared files stay neutral.
+
+- Main-thread agent name: The Orchestrator. The main thread uses this name
+  in place of The Orchestrator, and its `Assisted-by` bracket carries this
+  name as its marker name.
+- Pronouns for the user: they/them. Every agent refers to the user with
+  these pronouns.
 
 ## Models
 

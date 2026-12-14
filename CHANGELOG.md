@@ -3,6 +3,30 @@
 Each entry is one export, newest first. The group numbers are the import
 groups of `IMPORT.md`.
 
+## 2026-12-14
+
+### How to update
+
+1. Run `git pull` in your clone.
+2. Do each item of "Action needed".
+3. Pick the changes below that you want.
+4. Tell your agent: "Read `IMPORT.md`, Updates, and walk me through it."
+
+### Action needed
+
+None.
+
+### Group 7: Agents
+
+- The Reviewer starts every report, not only a final review on the mid
+  agent model, with one line that states the model id from its own system
+  prompt and the level of the order.
+- The Reviewer writes its "Needs a Tron review" list in one of two forms:
+  one item per possible security problem, or the line "None seen. Security
+  not judged." alone.
+- The Reviewer puts each security remark into an item of that list, never
+  into a note after "None seen".
+
 ## 2026-12-09
 
 ### How to update

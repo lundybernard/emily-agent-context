@@ -18,6 +18,7 @@
     ]
   },
   "skillOverrides": {
-    "universal": "name-only"
+    "universal": "name-only",
+    "local-context": "name-only"
   }
 }

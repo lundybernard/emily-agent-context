@@ -4,7 +4,8 @@ description: >-
   Drives a code change test-first: an outside-in loop per test layer, one
   requirement at a time with the simplest implementation first, layers and
   suites, red commits, and refactor discipline. Use when you write new code,
-  fix a bug, or develop existing code in increments.
+  fix a bug, develop existing code in increments, or make a small refactor
+  that the existing tests prove.
 ---
 
 # /tdd

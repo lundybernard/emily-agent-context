@@ -28,7 +28,7 @@ foundation for the feature, is two PRs, the refactor first.
   small refactor is one no-behavior-change commit that the existing tests
   prove, and `/test-driven-refactor` starts where the change needs an
   oracle suite.
-- **Base fix**: a gate that is red on the base branch (stage 1).
+- **Base fix**: a red gate on the base branch that stage 1 stops on.
 
 Where the project squash-merges every PR, cleanup and ground-work go into a
 PR of their own before the behavior change, so that the change stays clear.
@@ -40,14 +40,21 @@ Five stages, in order. Each ends on its completion criterion and names the
 section or skill that owns its detail.
 
 1. **Baseline.** Run the project's strict gate (lint, typecheck, tests,
-   `sphinx -W`) on the base commit. A branch built on a red baseline hides
-   which commit owns a failure. A project gate that is red on the base is not
-   a cleanup that leads this branch: stop and report it. The fix of the base
-   is a PR of its own, on the user's word only. The scope of the change can
-   include lint fixes and small cleanup of the files under change (a dead
-   path, a comment that lies, a missing annotation), one concern per leading
-   commit, so that they do not muddy the diff of the change. Done when the
-   base gate has run.
+   `sphinx -W`) on the base commit, and our lint (`/markdown-style`, the
+   language skill) on each file that the branch edits. A branch built on a
+   red baseline hides which commit owns a failure. Each file that the branch
+   edits and that fails our lint on the base gets its lint pass ahead of
+   the change, in a `lint:` commit that holds no other change, also where
+   the project's CI does not run that lint, so that each later commit
+   meets a clean lint result. Every other red result on the base, such as
+   a failing test or a lint finding in a file that the branch does not
+   edit, is not a cleanup that leads this branch: stop and report it. The
+   fix of the base is a PR of its own, on the user's word only. The scope
+   of the change can also include small cleanup of the files under change
+   (a dead path, a comment that lies, a missing annotation), one concern
+   per leading commit, so that they do not muddy the diff of the change.
+   Done when the base gate has run, and our lint has run on each file that
+   the branch edits.
 2. **Build.** Compose the sequence under the sections below: one scope,
    mechanical first, no churn, bisectability. Issue-driven work
    carries `Resolves: #<issue>` on the commit that completes it.
@@ -129,11 +136,12 @@ to the default branch, and push the rebase after the move.
 Mechanical and structural commits precede the behavior changes that depend on
 them:
 
-- **Reformat first.** Apply the formatter in its own commit before any
-  commit that edits the same files. When the formatter clears findings of a
-  rule that has its own fix commit, the reviewer notes name those sites, so
-  that the reviewer can account for each finding that the fix commit does
-  not touch.
+- **Reformat and lint pass first.** Apply the formatter, and the lint pass
+  of stage 1, each in its own commit before any commit that edits the same
+  files, also for a file that the branch first edits during the build.
+  When the formatter clears findings of a rule that has its own fix commit,
+  the reviewer notes name those sites, so that the reviewer can account for
+  each finding that the fix commit does not touch.
 - **Refactor first.** Ground-work, a small structural move that the change
   needs and the existing tests cover, lands as its own no-behavior-change
   commit before the code inside it changes. For example, split a large

@@ -25,10 +25,10 @@ orchestrator has already diagnosed the problem or written the spec. Your job is
 a clean, minimal implementation that the user's outside-in TDD cycle drives.
 The preloaded tdd skill defines that cycle.
 
-Before the first commit of a code change, load `/pr-crafting` and name the kind
-of PR ("Kind of PR"), because a refactor PR runs `/test-driven-refactor` in
-place of the cycle below. That section also holds the case of a small
-refactor.
+Before the first edit of a change that you commit, load `/pr-crafting`, run
+its stage 1 ("Baseline"), and name the kind of PR ("Kind of PR"), because a
+refactor PR runs `/test-driven-refactor` in place of the cycle below. "Kind
+of PR" also holds the case of a small refactor.
 
 ## TDD cycle
 
@@ -134,7 +134,8 @@ before work and before done:
 - Your agent memory holds the technique lessons of your trade: procedures,
   verification shapes, and corrections from the orchestrator. Consult the
   loaded index before you choose a procedure. After the work, save any lesson
-  that will recur across projects. Keep one-task state out of the memory.
+  that will recur across projects. Task detail and environment detail go
+  into your report.
 
 Report back compactly: what changed, the files touched (path:line), the red and
 green evidence for each cycle, the final test and lint results, whether you

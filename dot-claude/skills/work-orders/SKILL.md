@@ -63,7 +63,9 @@ the agent panel prints the agent type on each status row.
    before a merge, misleads every reader downstream.
 6. **Verification.** Name the exact command the agent runs and the
    output it reports back. "Run the tests" leaves the gate to the
-   agent's judgment.
+   agent's judgment. A lint gate is a clean result on each file that the
+   change edits, never a comparison with the base, because a comparison
+   passes a file that the base left red.
 7. **Exemplars.** Pick an exemplar whose call site has the shape of the
    new code, such as a value decoded at construction, a property derived
    on read, or a module function, and state in one line of the order why
@@ -298,6 +300,9 @@ say when each level runs.
 - commit body earns its place, and adds only what the diff does not already say
 - `Assisted-by` trailer present, its model id bare of any context-window
   suffix
+- lint pass first: each file that the branch edits and that fails our lint
+  on the base has its lint pass in a `lint:` commit ahead of the change
+  (`/pr-crafting`, "Baseline")
 - durable-artifact scope
 - PR body short: a bullet per logical change, one line of verification,
   reviewer notes

@@ -16,6 +16,43 @@ groups of `IMPORT.md`.
 
 None.
 
+### Group 1: Base
+
+- An agent puts task detail and environment detail into its report.
+- The skill listing shows `local-context` by name only, as it shows
+  `universal`, because `CLAUDE.md` imports the full text of both.
+
+### Group 2: Git and GitHub
+
+- At the baseline, an agent also runs the Markdown lint and the lint of
+  the language skill on each file that the branch edits.
+- Each file that the branch edits and that fails that lint on the base
+  gets its lint pass in a `lint:` commit ahead of the change, and that
+  commit holds no other change.
+- A lint finding on the base in a file that the branch does not edit stops
+  the branch, as a failing test does.
+- The lint pass comes first also for a file that the branch first edits
+  during the build.
+
+### Group 3: Code
+
+- An agent names the kind of PR before the first edit of a task, not
+  before the first commit.
+- A class that represents one change to stored data takes the noun of that
+  change, such as `Addition` or `Completion`.
+- A lint diff between the base and the tip does not cover the Markdown and
+  language lint of a file that the branch edits, because that file must
+  lint clean.
+- The `tdd` skill also loads for a small refactor that the existing tests
+  prove.
+
+### Group 5: Writing
+
+- A work order states a lint gate as a clean result on each file that the
+  change edits, never as a comparison with the base.
+- A final review checks that each file with a lint finding on the base has
+  its lint pass in a `lint:` commit ahead of the change.
+
 ### Group 7: Agents
 
 - The Reviewer starts every report, not only a final review on the mid
@@ -26,6 +63,15 @@ None.
   not judged." alone.
 - The Reviewer puts each security remark into an item of that list, never
   into a note after "None seen".
+- The Engineer loads `pr-crafting`, runs its baseline, and names the kind
+  of PR before its first edit, not before its first commit.
+- The Engineer puts task detail and environment detail into its report,
+  and The Mechanic puts task detail into its report.
+
+### Import guide and repository
+
+- `IMPORT.md` names `local-context` beside `universal` among the core
+  fragment keys.
 
 ## 2026-12-09
 

@@ -46,6 +46,12 @@ None.
 - The `tdd` skill also loads for a small refactor that the existing tests
   prove.
 
+### Group 4: Language slot
+
+- Inside a Python package, an agent imports a sibling module by a relative
+  path, and a test, a script, or a module that runs as a script imports by
+  the absolute name.
+
 ### Group 5: Writing
 
 - A work order states a lint gate as a clean result on each file that the

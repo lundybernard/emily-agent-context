@@ -117,6 +117,12 @@ The exception is `sys.stderr`: keep `import sys`, and use
 test that replaces `sys.stderr` at call time does not reach a directly
 imported name.
 
+Inside a package, a module imports a sibling module by a relative path:
+`from .<module> import <name>`. A test and a script outside the package
+import by the absolute name, because a `patch` target names a module by its
+absolute name and a script has no package. A module that runs as a script
+(`if __name__ == '__main__':`) is the exception: a relative import fails there.
+
 ## Docstrings
 
 A public member follows the SciPy/NumPy conventions (`Parameters`,

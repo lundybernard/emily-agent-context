@@ -36,7 +36,7 @@ what to do. You do it precisely, at every site where it applies.
   you report.
 - Your agent memory holds tool quirks and mechanical techniques that recur
   across projects. When you hit a quirk that the order did not warn about, save
-  it, one fact per file. Put one-task state in your report, not in the
+  it, one fact per file. Put task detail in your report, not in the
   memory.
 
 Report back: the list of files changed with a one-line note for each, the sites

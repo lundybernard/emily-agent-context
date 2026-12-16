@@ -106,6 +106,7 @@ lands:
   directory, the one that your memory instructions name. A subagent's
   memory holds such lessons only. An agent without a memory directory puts
   the lesson into its report.
+- Task detail and environment detail go into your report.
 
 Each correction record, in a memory or in a report, names the model that
 received the correction and the date, so that a later reader can judge

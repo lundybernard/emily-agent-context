@@ -3,6 +3,82 @@
 Each entry is one export, newest first. The group numbers are the import
 groups of `IMPORT.md`.
 
+## 2026-12-14
+
+### How to update
+
+1. Run `git pull` in your clone.
+2. Do each item of "Action needed".
+3. Pick the changes below that you want.
+4. Tell your agent: "Read `IMPORT.md`, Updates, and walk me through it."
+
+### Action needed
+
+None.
+
+### Group 1: Base
+
+- An agent puts task detail and environment detail into its report.
+- The skill listing shows `local-context` by name only, as it shows
+  `universal`, because `CLAUDE.md` imports the full text of both.
+
+### Group 2: Git and GitHub
+
+- At the baseline, an agent also runs the Markdown lint and the lint of
+  the language skill on each file that the branch edits.
+- Each file that the branch edits and that fails that lint on the base
+  gets its lint pass in a `lint:` commit ahead of the change, and that
+  commit holds no other change.
+- A lint finding on the base in a file that the branch does not edit stops
+  the branch, as a failing test does.
+- The lint pass comes first also for a file that the branch first edits
+  during the build.
+
+### Group 3: Code
+
+- An agent names the kind of PR before the first edit of a task, not
+  before the first commit.
+- A class that represents one change to stored data takes the noun of that
+  change, such as `Addition` or `Completion`.
+- A lint diff between the base and the tip does not cover the Markdown and
+  language lint of a file that the branch edits, because that file must
+  lint clean.
+- The `tdd` skill also loads for a small refactor that the existing tests
+  prove.
+
+### Group 4: Language slot
+
+- Inside a Python package, an agent imports a sibling module by a relative
+  path, and a test, a script, or a module that runs as a script imports by
+  the absolute name.
+
+### Group 5: Writing
+
+- A work order states a lint gate as a clean result on each file that the
+  change edits, never as a comparison with the base.
+- A final review checks that each file with a lint finding on the base has
+  its lint pass in a `lint:` commit ahead of the change.
+
+### Group 7: Agents
+
+- The Reviewer starts every report, not only a final review on the mid
+  agent model, with one line that states the model id from its own system
+  prompt and the level of the order.
+- The Reviewer writes its "Needs a Tron review" list in one of two forms:
+  one item per possible security problem, or the line "None seen. Security
+  not judged." alone.
+- The Reviewer puts each security remark into an item of that list, never
+  into a note after "None seen".
+- The Engineer loads `pr-crafting`, runs its baseline, and names the kind
+  of PR before its first edit, not before its first commit.
+- The Engineer puts task detail and environment detail into its report,
+  and The Mechanic puts task detail into its report.
+
+### Import guide and repository
+
+- `IMPORT.md` names `local-context` beside `universal` among the core
+  fragment keys.
+
 ## 2026-12-09
 
 ### How to update

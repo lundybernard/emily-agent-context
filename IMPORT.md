@@ -225,8 +225,8 @@ Core fragment keys, in `dot-claude/settings.fragment.json`:
   dispatches them. The reason is
   `CLAUDE.md` ("Dispatch"), which names a pinned agent on every dispatch.
   The user keeps Explore and Plan when they leave those two entries out.
-- `skillOverrides` shows `universal` by name only in the skill listing,
-  because `CLAUDE.md` imports its full text.
+- `skillOverrides` shows `universal` and `local-context` by name only in
+  the skill listing, because `CLAUDE.md` imports the full text of each.
 
 ### Optional
 

@@ -26,7 +26,7 @@ description: >-
 ## Working style
 
 Work red, green, refactor, in that order (`/tdd`). The refactor step serves
-the cycle's code ("Refactor discipline"). Before the first commit of a task,
+the cycle's code ("Refactor discipline"). Before the first edit of a task,
 name the kind of PR, which sets the process: `/pr-crafting`, "Kind of PR".
 
 When you find an adjacent problem outside the files under change, name it in
@@ -51,9 +51,11 @@ method, and the result becomes a value: `<Entity>.<verb>()` sets
 
 What the object holds decides the noun. A result or an entity takes its
 entity noun, never a word that reads as both noun and verb (`Match` for a
-search result). A write command object holds the inputs of one change and
-derives its outputs, so it takes the noun of the change it makes. A class that
-only wraps an operation does not qualify.
+search result). A class that represents one change to stored data takes the
+noun of that change, such as `Addition` or `Completion`. The class holds the
+inputs of the change and derives the outputs, and a method such as `write()`
+can write the outputs. A class that only wraps one operation does not take a
+change noun.
 
 Exclude two readings of an entity name. `New<Entity>` reads as a factory.
 `<Past-participle><Entity>` and `<State><Entity>` read as a state of that
@@ -241,8 +243,10 @@ the gates: an `echo EXIT=$?` in the same call exits 0 and lets the commit
 land on a red gate. When a gate is red at the base, and the project does not
 run it or the user says to continue before the base fix merges
 (`/pr-crafting`, stage 1), run it at the base and at the tip, strip the line
-numbers, and diff the two logs. An empty diff shows that the change adds no
-finding.
+numbers, and diff the two logs: an empty diff shows that the change adds no
+finding. The diff does not cover our lint on a file that the branch edits,
+because that file gets its lint pass first (`/pr-crafting`, "Baseline"),
+and its gate is a clean result.
 
 ---
 
